@@ -1,0 +1,82 @@
+@use '../styles/tokens' as t;
+
+.patient-banner {
+  background: t.$surface-container-lowest;
+  border-radius: t.$radius-xl;
+  padding: t.$space-md;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-sm;
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: t.$space-md;
+  }
+
+  &__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: t.$radius-lg;
+    background: t.$primary-container;
+    color: t.$on-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: t.$font-body;
+    font-weight: 700;
+    font-size: t.$fs-body-lg;
+    flex-shrink: 0;
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+
+    h1 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-md;
+      font-weight: 700;
+      color: t.$on-surface;
+    }
+  }
+
+  &__mrn {
+    font-family: t.$font-mono;
+    font-size: 12px;
+    color: t.$secondary;
+    background: t.$surface-container-low;
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+  }
+
+  &__bay {
+    font-family: t.$font-mono;
+    font-size: 11px;
+    font-weight: 700;
+    color: t.$on-primary;
+    background: t.$primary-container;
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+  }
+
+  &__meta {
+    margin: 4px 0 0;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$secondary;
+    display: flex;
+    gap: t.$space-sm;
+  }
+
+  &__badges {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+  }
+}

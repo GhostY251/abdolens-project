@@ -1,0 +1,194 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.di {
+  &__section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
+    margin-bottom: t.$space-sm;
+
+    .material-symbols-outlined { color: t.$primary-container; font-size: 20px; }
+
+    h2 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+  }
+
+  &__pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: t.$radius-full;
+    background: t.$primary-container;
+    animation: pulse 1.5s infinite;
+    margin-left: auto;
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  &__card-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 600;
+    color: t.$on-surface;
+
+    .material-symbols-outlined { color: t.$secondary; font-size: 18px; }
+  }
+
+  &__tag {
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: t.$error-container;
+    color: t.$on-error-container;
+    font-family: t.$font-body;
+    font-size: 10px;
+    font-weight: 700;
+
+    &--active {
+      background: t.$primary-fixed;
+      color: t.$on-primary-fixed-variant;
+      font-weight: 600;
+    }
+  }
+
+  &__text {
+    margin: 0 0 12px;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$secondary;
+    line-height: 1.5;
+
+    strong { color: t.$on-surface; }
+  }
+
+  &__pacs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+  }
+
+  &__pacs-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .material-symbols-outlined { color: t.$primary-container; font-size: 20px; }
+
+    div { display: flex; flex-direction: column; }
+  }
+
+  &__pacs-title {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-sm;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__pacs-sub {
+    font-family: t.$font-mono;
+    font-size: 10px;
+    color: t.$secondary;
+  }
+
+  &__pacs button {
+    padding: 4px 10px;
+    border: none;
+    border-radius: t.$radius-default;
+    background: t.$surface-container;
+    color: t.$on-surface-variant;
+    font-family: t.$font-body;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover { background: t.$surface-container-high; }
+  }
+
+  &__attending {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container;
+    margin-bottom: 12px;
+  }
+
+  &__attending-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: t.$radius-full;
+    background: t.$secondary-container;
+    color: t.$on-secondary-container;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  &__attending-name {
+    display: block;
+    font-family: t.$font-body;
+    font-size: t.$fs-label-md;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__attending-title {
+    display: block;
+    font-family: t.$font-body;
+    font-size: 11px;
+    color: t.$secondary;
+  }
+
+  &__qa {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-caps;
+    text-transform: uppercase;
+    color: t.$secondary;
+  }
+
+  &__telemetry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: t.$font-mono;
+    font-size: 12px;
+  }
+
+  &__telemetry-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid t.$surface-container;
+
+    &:last-child { border-bottom: none; }
+
+    span:first-child { color: t.$secondary; }
+    span:last-child { color: t.$on-surface; font-weight: 600; }
+  }
+
+  &__telemetry-ok { color: t.$primary-container !important; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

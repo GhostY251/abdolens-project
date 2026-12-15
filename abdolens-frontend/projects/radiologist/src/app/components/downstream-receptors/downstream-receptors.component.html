@@ -1,0 +1,16 @@
+<section class="dr">
+  <div class="dr__head">
+    <span class="material-symbols-outlined">hub</span>
+    <h3>Downstream Receptors</h3>
+  </div>
+
+  <div class="dr__list">
+    <div class="dr__item" *ngFor="let i of items">
+      <span class="material-symbols-outlined dr__icon" [ngClass]="'dr__icon--' + i.iconTone">{{ i.icon }}</span>
+      <div>
+        <span class="dr__title">{{ i.title }}</span>
+        <span class="dr__text">{{ i.text }}</span>
+      </div>
+    </div>
+  </div>
+</section>

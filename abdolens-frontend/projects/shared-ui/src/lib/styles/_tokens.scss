@@ -1,0 +1,86 @@
+// Color tokens (from tailwind.config theme.extend.colors)
+$primary: #005c55;
+$primary-container: #0f766e;
+$primary-fixed: #9cf2e8;
+$primary-fixed-dim: #80d5cb;
+$on-primary: #ffffff;
+$on-primary-container: #a3faef;
+$on-primary-fixed: #00201d;
+$on-primary-fixed-variant: #00504a;
+$inverse-primary: #80d5cb;
+
+$secondary: #4d5f7b;
+$secondary-container: #cbdeff;
+$secondary-fixed: #d4e3ff;
+$secondary-fixed-dim: #b4c8e8;
+$on-secondary: #ffffff;
+$on-secondary-container: #4f627e;
+$on-secondary-fixed: #061c35;
+$on-secondary-fixed-variant: #354862;
+
+$tertiary: #a80002;
+$tertiary-container: #cd2318;
+$tertiary-fixed: #ffdad5;
+$tertiary-fixed-dim: #ffb4a8;
+$on-tertiary: #ffffff;
+$on-tertiary-container: #ffe5e1;
+$on-tertiary-fixed: #410000;
+$on-tertiary-fixed-variant: #930002;
+
+
+$error: #ba1a1a;
+$error-container: #ffdad6;
+$on-error: #ffffff;
+$on-error-container: #93000a;
+
+$surface: #f8f9ff;
+$surface-bright: #f8f9ff;
+$surface-dim: #cddbf2;
+$surface-tint: #006a63;
+$surface-variant: #d6e3fb;
+$surface-container-lowest: #ffffff;
+$surface-container-low: #eff4ff;
+$surface-container: #e6eeff;
+$surface-container-high: #dce9ff;
+$surface-container-highest: #d6e3fb;
+$on-surface: #0f1c2d;
+$on-surface-variant: #3e4947;
+
+$inverse-surface: #243143;
+$inverse-on-surface: #eaf1ff;
+
+$on-surface: #0f1c2d;
+$on-surface-variant: #3e4947;
+$outline: #6e7977;
+$outline-variant: #bdc9c6;
+
+// Spacing
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-2xl: 3rem;
+$gutter: 1rem;
+$gutter-desktop: 1.5rem;
+
+// Typography
+$font-body: "Inter", sans-serif;
+$font-mono: "JetBrains Mono", monospace;
+
+$fs-label-caps: 11px;
+$fs-label-sm: 12px;
+$fs-label-md: 13px;
+$fs-body-sm: 13px;
+$fs-body-md: 14px;
+$fs-body-lg: 16px;
+$fs-headline-sm: 16px;
+$fs-headline-md: 20px;
+$fs-headline-lg: 24px;
+$fs-mono-value: 13px;
+$fs-mono-metric: 18px;
+
+$radius-default: 0.25rem;
+$radius-lg: 0.5rem;
+$radius-xl: 0.75rem;
+$radius-full: 9999px;

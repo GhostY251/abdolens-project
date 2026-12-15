@@ -1,0 +1,136 @@
+<div class="ab-page">
+  <div class="ab-row ab-row--between" style="margin-bottom:1rem">
+    <div class="ab-row ab-small ab-muted">
+      <a class="ph__crumb" (click)="back()">Priority queue</a>
+      <span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>
+      <span class="ab-chip ab-chip--primary" *ngIf="data">Patient record: {{ data.patient.fullName }}</span>
+      <span class="ab-mono" *ngIf="data">({{ data.patient.mrn }})</span>
+    </div>
+    <button type="button" class="ab-btn ab-btn--sm" (click)="back()">
+      <span class="material-symbols-outlined">arrow_back</span>{{ from ? 'Back to case review' : 'Back to the queue' }}
+    </button>
+  </div>
+
+  <div class="ab-card ab-empty" *ngIf="!data">
+    <ng-container *ngIf="!error; else failed"><span class="ab-spinner"></span><p>Loading the history…</p></ng-container>
+    <ng-template #failed><span class="material-symbols-outlined">error</span><p>{{ error }}</p></ng-template>
+  </div>
+
+  <div class="ab-layout" *ngIf="data as d">
+    <aside class="ab-col">
+      <div class="ab-card ab-stack">
+        <div class="ab-row">
+          <div class="ab-avatar">{{ d.patient.fullName.slice(0, 1) }}</div>
+          <div>
+            <h1 class="ab-h2">{{ d.patient.fullName }}</h1>
+            <span class="ab-small ab-muted">{{ d.patient.ageYears }} y.o. · {{ enumLabel(d.patient.sex) }}</span>
+          </div>
+        </div>
+        <hr class="ab-divider" />
+        <dl class="ab-kv">
+          <dt>MRN</dt><dd class="ab-mono">{{ d.patient.mrn }}</dd>
+          <dt>Date of birth</dt><dd class="ab-mono">{{ d.patient.dateOfBirth | date: 'dd MMM yyyy' : 'UTC' }}</dd>
+          <dt>National ID</dt><dd class="ab-mono">{{ d.patient.nationalId ?? '—' }}</dd>
+          <dt>Visits</dt><dd>{{ d.totals.visits }} ({{ d.totals.closedVisits }} closed)</dd>
+        </dl>
+      </div>
+      <div class="ab-card ab-stack" style="border:1px solid #fca5a5">
+        <span class="ab-row ab-caps" style="color:#a80002"><span class="material-symbols-outlined">warning</span>Critical safety alerts</span>
+        <div *ngFor="let a of d.patient.allergies" class="ab-banner ab-banner--danger ab-small">
+          <div style="flex:1">
+            <div class="ab-row ab-row--between"><strong>{{ a.substance }}</strong><span class="ab-chip ab-chip--critical">{{ a.severity }}</span></div>
+            <div *ngIf="a.reaction">{{ a.reaction }}</div>
+            <div class="ab-mono" style="font-size:10px">Recorded: {{ a.recordedAt | date: 'dd MMM yyyy' }}</div>
+          </div>
+        </div>
+        <span class="ab-small ab-muted" *ngIf="!d.patient.allergies.length">No known allergy recorded.</span>
+      </div>
+    </aside>
+
+    <main class="ab-col">
+      <div class="ab-row"><h2 class="ab-h2">Visit history</h2><span class="ab-chip ab-mono">{{ d.totals.visits }} visits recorded</span></div>
+
+      <ng-container *ngFor="let y of d.years">
+        <ng-container *ngFor="let m of y.months">
+          <div class="ab-row ph__group"><strong>{{ y.year }}</strong><span class="material-symbols-outlined" style="font-size:14px">chevron_right</span><span class="ab-muted">{{ m.monthName }}</span></div>
+          <ng-container *ngFor="let day of m.days">
+            <div *ngFor="let v of day.visits" class="ab-card ab-stack" [class.ph__active]="v.active">
+              <div class="ab-row ab-row--between">
+                <div class="ab-row">
+                  <strong>{{ dayLabel(day.date) }}</strong>
+                  <span class="ab-muted">· {{ clock(v.arrivedAt) }} arrival</span>
+                  <span class="ab-chip" [ngClass]="'ab-chip--' + urgencyClass(v.urgency)">{{ urgencyLabel(v.urgency) }}</span>
+                </div>
+                <span *ngIf="v.active" class="ab-chip ab-chip--solid"><span class="ab-dot"></span>Active episode</span>
+                <span *ngIf="v.decision as dec" class="ab-chip" [class.ab-chip--ok]="dec.badge === 'AI_MATCHED'" [class.ab-chip--urgent]="dec.badge === 'DOCTOR_CHANGED'">{{ badgeText(dec.badge) }}</span>
+              </div>
+              <div>
+                <span class="ab-caps">Chief complaint</span>
+                <p style="margin:0.15rem 0 0">{{ v.chiefComplaint ?? '—' }}<span class="ab-muted" *ngIf="v.painScore !== null"> (pain {{ v.painScore }}/10)</span></p>
+              </div>
+              <div *ngIf="v.radiologyExams.length" class="ab-row ab-small">
+                <span class="ab-muted">Imaging:</span>
+                <span *ngFor="let r of v.radiologyExams" class="ab-chip">{{ r.label }} · {{ enumLabel(r.conclusion) }}</span>
+              </div>
+              <div *ngIf="v.active && v.aiTop" class="ab-card ab-card--flat ab-row" style="color:#005c55; font-weight:600">
+                <span class="material-symbols-outlined">smart_toy</span>
+                Preliminary AI differential: {{ v.aiTop.label }} · {{ percent(v.aiTop.probability) }}
+              </div>
+              <ng-container *ngIf="v.decision as dec">
+                <div>
+                  <span class="ab-caps">Final diagnosis</span>
+                  <p style="margin:0.15rem 0 0; font-weight:700">
+                    <ng-container *ngIf="dec.final; else closedNoDx">{{ dec.final.label }}<span *ngIf="dec.final.otherText">: {{ dec.final.otherText }}</span><span class="ab-chip" *ngIf="dec.final.amended" style="margin-left:0.4rem">Amended</span></ng-container>
+                    <ng-template #closedNoDx>Closed without diagnosis — {{ dec.closeReason?.label }}</ng-template>
+                  </p>
+                </div>
+                <div class="ab-card ab-card--flat ab-small" *ngIf="dec.note || (dec.ai && dec.badge === 'DOCTOR_CHANGED')">
+                  <span *ngIf="dec.ai && dec.badge === 'DOCTOR_CHANGED'">The AI ranked {{ dec.ai.topLabel }} first ({{ percent(dec.ai.topProbability) }}). </span>
+                  <span *ngIf="dec.note">{{ dec.note }}</span>
+                </div>
+              </ng-container>
+              <div class="ab-row ab-row--between ab-small" style="border-top:1px solid #dce9ff; padding-top:0.5rem">
+                <span class="ab-muted" *ngIf="v.decision">Approved by <strong>{{ v.decision.decidedBy.fullName }}</strong></span>
+                <span class="ab-muted" *ngIf="!v.decision">Attending decision pending</span>
+                <button type="button" class="ab-btn ab-btn--sm ab-btn--ghost" (click)="openVisit(v)">
+                  {{ v.active ? 'View active case review' : 'View details' }} <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+      <p class="ab-small ab-muted">Decisions are saved to this patient's record.</p>
+    </main>
+
+    <aside class="ab-col ab-col-right">
+      <div class="ab-card ab-stack">
+        <div class="ab-row ab-row--between">
+          <div>
+            <h3 class="ab-h3">Vitals across visits</h3>
+            <span class="ab-small ab-muted">{{ d.vitalsTrend.length }} visits, oldest → newest</span>
+          </div>
+          <span class="material-symbols-outlined" style="color:#005c55">show_chart</span>
+        </div>
+        <div *ngFor="let s of series" class="ab-card ab-card--flat">
+          <div class="ab-row ab-row--between">
+            <span class="ab-small"><strong>{{ s.label }}</strong> ({{ s.unit }})</span>
+            <span class="ab-row">
+              <span class="ab-mono" style="font-weight:700" [style.color]="latest(s).flag ? '#cd2318' : '#005c55'">{{ latest(s).value ?? '—' }}</span>
+              <span *ngIf="latest(s).flag" class="ab-chip ab-chip--critical">{{ enumLabel(latest(s).flag) }}</span>
+              <span *ngIf="!latest(s).flag && latest(s).value !== null" class="ab-chip ab-chip--ok">Normal</span>
+            </span>
+          </div>
+          <svg viewBox="0 0 240 40" class="ph__spark" preserveAspectRatio="none">
+            <path [attr.d]="path(s)" fill="none" [attr.stroke]="s.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle *ngFor="let p of points(s)" [attr.cx]="p.x" [attr.cy]="p.y" r="3" [attr.fill]="p.flag ? '#cd2318' : '#fff'" [attr.stroke]="s.color" stroke-width="1.5" />
+          </svg>
+          <div class="ab-row ab-row--between ab-mono" style="font-size:10px; color:#4d5f7b">
+            <span *ngFor="let p of points(s)">{{ p.value }}</span>
+          </div>
+        </div>
+        <span class="ab-small ab-muted" *ngIf="!series.length">No vitals recorded yet.</span>
+      </div>
+    </aside>
+  </div>
+</div>

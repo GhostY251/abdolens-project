@@ -1,0 +1,83 @@
+@use '../styles/tokens' as t;
+
+.timeline {
+  &__title {
+    margin: 0 0 t.$space-sm;
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 700;
+    color: t.$on-surface;
+  }
+
+  &__track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 16px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: t.$surface-container-high;
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  &__dot {
+    position: absolute;
+    left: -16px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: t.$radius-full;
+    box-shadow: 0 0 0 2px t.$surface-container-lowest;
+
+    &--secondary { background: t.$secondary; }
+    &--amber { background: #f59e0b; }
+    &--primary { background: t.$primary; }
+    &--tertiary { background: t.$tertiary-container; }
+     &--active {
+    box-shadow: 0 0 0 2px t.$surface-container-lowest;
+  }
+  }
+  &__dot-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: t.$radius-full;
+  background: currentColor;
+  opacity: 0.75;
+  animation: timeline-pulse 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes timeline-pulse {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+  &__time {
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+
+    &--bold { font-weight: 700; color: t.$primary; }
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$on-surface;
+  }
+
+  &__text--bold { font-weight: 700; }
+}

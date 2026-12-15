@@ -1,0 +1,45 @@
+<shui-card>
+  <div class="na__header">
+    <span class="na__title">Nurse Assessment</span>
+    <span class="na__sub">Can raise the level, never lower it</span>
+  </div>
+
+  <div class="na__levels">
+    <button
+      type="button"
+      class="na__level"
+      [class.na__level--active]="level === 'standard'"
+      (click)="setLevel('standard')"
+    >
+      <span class="na__dot na__dot--standard"></span>
+      Standard
+    </button>
+
+    <button
+      type="button"
+      class="na__level"
+      [class.na__level--active]="level === 'urgent'"
+      (click)="setLevel('urgent')"
+    >
+      <span class="na__dot na__dot--urgent"></span>
+      Urgent
+    </button>
+
+    <button
+      type="button"
+      class="na__level"
+      [class.na__level--active]="level === 'critical'"
+      (click)="setLevel('critical')"
+    >
+      <span class="na__dot na__dot--critical"></span>
+      Critical
+    </button>
+  </div>
+
+  <label class="na__note-label">Note (optional)</label>
+  <textarea
+    rows="2"
+    placeholder="Add clinical override rationale or triage note..."
+    [(ngModel)]="nurseNote"
+  ></textarea>
+</shui-card>

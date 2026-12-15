@@ -1,0 +1,30 @@
+<shui-card>
+  <div class="tc__header">
+    <div class="tc__title">
+      <span class="material-symbols-outlined">medical_information</span>
+      <h2>Triage Clinical Context &amp; Vitals Summary</h2>
+    </div>
+    <span class="tc__readonly">Read-Only Intake Feed<span *ngIf="savedBy"> · {{ savedBy }}</span></span>
+  </div>
+
+  <div class="tc__complaint">
+    <span class="tc__complaint-label">Chief Complaint &amp; Onset</span>
+    <p>{{ complaint }}</p>
+    <div class="tc__chips" *ngIf="painLine || redFlags.length">
+      <span class="tc__chip" *ngIf="painLine">{{ painLine }}</span>
+      <span class="tc__chip tc__chip--red" *ngFor="let f of redFlags">
+        <span class="material-symbols-outlined">report</span>{{ f }}
+      </span>
+    </div>
+  </div>
+
+  <shui-vitals-strip [vitals]="vitals" [compact]="true"></shui-vitals-strip>
+
+  <div class="tc__exam">
+    <span class="tc__exam-label">Suggested Lab Tests (doctor's order):</span>
+    <ul class="tc__exam-list" *ngIf="suggestedLabs.length">
+      <li *ngFor="let lab of suggestedLabs">{{ lab }}</li>
+    </ul>
+    <p class="tc__no-order" *ngIf="!suggestedLabs.length">No order written at triage — ask the attending doctor.</p>
+  </div>
+</shui-card>

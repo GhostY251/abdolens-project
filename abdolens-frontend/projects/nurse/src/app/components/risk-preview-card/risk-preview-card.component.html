@@ -1,0 +1,54 @@
+<shui-card>
+  <div class="rp__accent" [ngClass]="'rp__accent--' + level.toLowerCase()"></div>
+  <div class="rp__header">
+  <div class="rp__title">
+    <span class="material-symbols-outlined">auto_awesome</span>
+    <h2>Real-time Triage Risk Classification</h2>
+  </div>
+
+  <div class="rp__meta">
+    <span class="rp__status">
+      <span class="rp__status-dot"></span>
+      Rules: live preview
+    </span>
+    <span class="rp__model">Confirmed on save</span>
+  </div>
+</div>
+  <p class="rp__hint">Calculated from red flags, vitals and pain. The AI may raise it later, never lower it.</p>
+
+  <div class="rp__esi" [ngClass]="'rp__esi--' + level.toLowerCase()">
+    <div class="rp__esi-icon">
+      <span class="material-symbols-outlined">{{ icon }}</span>
+    </div>
+    <div>
+      <div class="rp__esi-level-row">
+        <span class="rp__esi-level">{{ esiLevel }}</span>
+        <span class="rp__esi-dot" *ngIf="level !== 'STANDARD'"></span>
+      </div>
+      <span class="rp__esi-note">{{ esiNote }}</span>
+    </div>
+  </div>
+
+  <span class="rp__label">Triage Rule-in Triggers</span>
+  <div class="rp__triggers">
+    <div class="rp__trigger" *ngFor="let t of triggers">
+      <span class="rp__trigger-index">{{ t.index }}</span>
+      <p><strong>{{ t.label }}:</strong> {{ t.detail }}</p>
+    </div>
+    <div class="rp__trigger rp__trigger--none" *ngIf="!triggers.length && !raisedByNurse">
+      <p>No rule triggered yet.</p>
+    </div>
+    <div class="rp__trigger" *ngIf="raisedByNurse">
+      <span class="rp__trigger-index">RN</span>
+      <p><strong>Nurse assessment:</strong> raised to {{ esiLevel }} by your clinical judgment.</p>
+    </div>
+  </div>
+
+  <div class="rp__alert">
+    <span class="material-symbols-outlined">bolt</span>
+    <div>
+      <span class="rp__alert-title">⚡ On save the patient goes to the lab queue</span>
+      <span class="rp__alert-sub">The lab assigns the bay. The doctor sees the patient and the AI starts by itself.</span>
+    </div>
+  </div>
+</shui-card>

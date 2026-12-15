@@ -1,0 +1,114 @@
+<section class="ab-card ab-card--hero ab-stack" style="gap:1rem">
+  <div class="ab-row ab-row--between" style="align-items:flex-start">
+    <div>
+      <span class="ab-chip ab-chip--primary"><span class="material-symbols-outlined">psychology</span>AI differential</span>
+      <h3 class="ab-h1" style="margin-top:0.35rem">Most likely causes</h3>
+      <p class="ab-small ab-muted" style="margin:0.15rem 0 0">
+        Ranked by probability. The diagnostic and treatment decision stays strictly with the doctor.
+      </p>
+    </div>
+    <div class="ab-stack" style="align-items:flex-end; gap:0.35rem">
+      <span class="ab-chip ab-mono" *ngIf="ai.current as c">{{ stageText(c.stage) }} · {{ clock(c.createdAt) }}</span>
+      <button *ngIf="canRerun" type="button" class="ab-btn ab-btn--sm" [disabled]="busy" (click)="rerun.emit()" title="Ask the AI to answer again with the latest data">
+        <span class="material-symbols-outlined">refresh</span>Run AI again
+      </button>
+    </div>
+  </div>
+
+  <!-- state -->
+  <div class="ab-banner ab-banner--info" *ngIf="ai.state === 'RUNNING'">
+    <span class="ab-spinner"></span>
+    <span>The AI is reading this patient{{ ai.runningStage ? ' (' + stageText(ai.runningStage) + ')' : '' }}… The answer appears here by itself.</span>
+  </div>
+  <div class="ab-banner ab-banner--danger" *ngIf="ai.state === 'FAILED'">
+    <span class="material-symbols-outlined">error</span>
+    <span><strong>The AI could not answer.</strong> {{ ai.error }} You can decide without it.</span>
+  </div>
+  <div class="ab-banner" *ngIf="ai.state === 'NONE'">
+    <span class="material-symbols-outlined">hourglass_empty</span>
+    <span>No AI answer yet. It starts by itself after the nurse saves the exam, and answers again after the labs and after radiology.</span>
+  </div>
+  <div class="ab-banner ab-banner--warn" *ngIf="ai.outdated && ai.state !== 'RUNNING'">
+    <span class="material-symbols-outlined">notification_important</span>
+    <span><strong>New data arrived since this AI answer</strong> — review it before deciding. A new answer is on its way.</span>
+  </div>
+
+  <ng-container *ngIf="ai.current as c">
+    <p class="ab-small" *ngIf="c.summary" style="margin:0"><strong>Summary:</strong> {{ c.summary }}</p>
+
+    <div class="ab-stack">
+      <div *ngFor="let d of c.differentials; let first = first" class="ab-prob" [class.ab-prob--lead]="first">
+        <div class="ab-prob__top">
+          <div class="ab-prob__name">
+            <span class="ab-prob__rank">{{ d.rank }}</span>
+            <span [style.font-size.px]="first ? 15 : 13">{{ d.label }}</span>
+            <span *ngIf="first" class="ab-chip ab-chip--solid">Leading diagnosis</span>
+          </div>
+          <span class="ab-prob__pct">{{ percent(d.probability) }}</span>
+        </div>
+        <p class="ab-prob__why" *ngIf="d.reason">{{ d.reason }}</p>
+        <div class="ab-prob__track"><div class="ab-prob__fill" [style.width.%]="d.probability * 100"></div></div>
+      </div>
+    </div>
+
+    <div class="ab-grid-3">
+      <div class="ab-card ab-card--flat ab-stack">
+        <span class="ab-row" style="color:#005c55; font-weight:700; font-size:12px">
+          <span class="material-symbols-outlined">check_circle</span>Supports ({{ c.supports.length }})
+        </span>
+        <div *ngFor="let e of c.supports" class="ab-small">
+          <span class="ab-chip">{{ e.source }}</span> {{ e.text }}
+        </div>
+        <span class="ab-small ab-muted" *ngIf="!c.supports.length">Nothing listed.</span>
+      </div>
+      <div class="ab-card ab-card--flat ab-stack">
+        <span class="ab-row" style="color:#b45309; font-weight:700; font-size:12px">
+          <span class="material-symbols-outlined">help</span>Against / uncertain ({{ c.against.length }})
+        </span>
+        <div *ngFor="let e of c.against" class="ab-small">
+          <span class="ab-chip ab-chip--urgent">{{ e.source }}</span> {{ e.text }}
+        </div>
+        <span class="ab-small ab-muted" *ngIf="!c.against.length">Nothing listed.</span>
+      </div>
+      <div class="ab-card ab-card--flat ab-stack">
+        <span class="ab-row ab-row--between">
+          <span class="ab-row" style="color:#005c55; font-weight:700; font-size:12px"><span class="material-symbols-outlined">fact_check</span>Suggested checks</span>
+          <span class="ab-chip ab-chip--primary">Tests only</span>
+        </span>
+        <div *ngFor="let t of c.nextTests" class="ab-small" style="border-left:2px solid #005c55; padding-left:0.5rem">{{ t }}</div>
+        <span class="ab-small ab-muted" *ngIf="!c.nextTests.length">No extra test suggested.</span>
+      </div>
+    </div>
+
+    <div class="ab-card ab-card--flat" *ngIf="c.similar as s">
+      <div class="ab-row ab-row--between">
+        <div class="ab-row ab-small">
+          <span class="material-symbols-outlined" style="color:#005c55">groups</span>
+          <strong>Similar confirmed cases</strong>
+          <span class="ab-muted">({{ s.usedNumbers ? 'labs, vitals and signs' : '' }}{{ s.usedNumbers && s.usedReports ? ' + ' : '' }}{{ s.usedReports ? 'radiology reports' : '' }})</span>
+        </div>
+        <button type="button" class="ab-btn ab-btn--sm ab-btn--ghost" (click)="showCases = !showCases">
+          {{ showCases ? 'Hide' : 'Show' }} the {{ s.cases.length }} cases
+        </button>
+      </div>
+      <div class="ab-row ab-small" style="margin-top:0.4rem">
+        <span class="ab-muted">Their vote:</span>
+        <span *ngFor="let v of s.votes" class="ab-chip">{{ v.label }} {{ percent(v.share) }}</span>
+      </div>
+      <div class="ab-stack" *ngIf="showCases" style="margin-top:0.6rem">
+        <div *ngFor="let k of s.cases" class="ab-card" style="padding:0.6rem 0.75rem">
+          <div class="ab-row ab-row--between ab-small">
+            <span><strong>{{ k.label }}</strong> <span class="ab-muted">(confirmed)</span>
+              <span *ngIf="k.contrast" class="ab-chip">shown for contrast</span></span>
+            <span class="ab-mono ab-muted">similarity {{ k.similarity | number: '1.2-2' }} · {{ viaText(k.via) }}</span>
+          </div>
+          <div class="ab-small ab-muted" *ngIf="k.summary">{{ k.summary }}</div>
+          <div class="ab-small" *ngIf="k.reportSnippet" style="margin-top:0.25rem"><em>{{ k.reportSnippet }}</em></div>
+        </div>
+        <p class="ab-small ab-muted" style="margin:0">Dataset patients (MIMIC-IV, de-identified), searched by numbers and by report text. The final probabilities mix the model's answer with this vote.</p>
+      </div>
+    </div>
+
+    <p class="ab-small ab-muted" style="margin:0" *ngIf="c.aiModel">Model: {{ c.aiModel }}</p>
+  </ng-container>
+</section>

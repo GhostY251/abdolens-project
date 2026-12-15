@@ -1,0 +1,22 @@
+@use "./tokens" as t;
+
+@mixin card {
+  background: t.$surface-container-lowest;
+  border-radius: t.$radius-xl;
+  padding: t.$space-md;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+@mixin label-caps {
+  font-family: t.$font-body;
+  font-size: t.$fs-label-caps;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@mixin mono-value {
+  font-family: t.$font-mono;
+  font-size: t.$fs-mono-value;
+  font-weight: 500;
+}

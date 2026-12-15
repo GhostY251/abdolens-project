@@ -1,0 +1,96 @@
+<shui-card>
+  <div class="plh__top">
+    <div class="plh__main">
+      <div class="plh__avatar">{{ initials }}</div>
+      <div>
+        <div class="plh__name-row">
+          <h1>{{ name }}</h1>
+          <span class="plh__mrn">MRN: {{ mrn }}</span>
+
+          <!-- Assigned bay -->
+          <span class="plh__bay" *ngIf="hasBay && !assigningBay">{{ bay }}</span>
+          <button type="button" class="plh__bay-change" *ngIf="hasBay && !assigningBay && hasFreeBays && canAssignBay" (click)="startAssignBay()" title="Move to another bay">
+            <span class="material-symbols-outlined">swap_horiz</span>
+          </button>
+
+          <!-- Missing bay CTA -->
+          <button
+            type="button"
+            class="plh__bay plh__bay--missing"
+            *ngIf="!hasBay && !assigningBay && hasFreeBays && canAssignBay"
+            (click)="startAssignBay()"
+          >
+            <span class="material-symbols-outlined">add_location</span>
+            Assign bay
+          </button>
+
+          <!-- No free beds -->
+          <span
+            class="plh__bay plh__bay--full"
+            *ngIf="!hasBay && !assigningBay && !hasFreeBays"
+            title="All bays are currently occupied"
+          >
+            <span class="material-symbols-outlined">block</span>
+            No free bays
+          </span>
+
+          <!-- Inline assign: free bays only -->
+          <div class="plh__bay-assign" *ngIf="assigningBay">
+            <select [(ngModel)]="draftBay" class="plh__bay-select">
+              <option *ngFor="let b of availableBays" [value]="b">{{ b }}</option>
+            </select>
+            <span class="plh__bay-hint">{{ availableBays.length }} free</span>
+            <button type="button" class="plh__bay-confirm" (click)="confirmAssignBay()">Save</button>
+            <button type="button" class="plh__bay-cancel" (click)="cancelAssignBay()">Cancel</button>
+          </div>
+        </div>
+        <p class="plh__meta">
+          <span>Arrival: <strong>{{ arrival }}</strong></span>
+          <span>·</span>
+          <span>Triage: <strong>{{ orderingPhysician }}</strong></span>
+          <span>·</span>
+          <span class="plh__protocol">{{ protocol }}</span>
+        </p>
+      </div>
+    </div>
+    <div class="plh__right">
+      <div class="plh__acuity">
+        <span class="plh__acuity-label">Patient label</span>
+        <div class="plh__acuity-toggle" role="group" aria-label="Set patient acuity">
+          <button
+            type="button"
+            *ngFor="let opt of acuityOptions"
+            class="plh__acuity-btn"
+            [class.plh__acuity-btn--active]="acuity === opt.value"
+            [class.plh__acuity-btn--standard]="opt.value === 'standard'"
+            [class.plh__acuity-btn--urgent]="opt.value === 'urgent'"
+            [class.plh__acuity-btn--critical]="opt.value === 'critical'"
+            [disabled]="!canPick(opt.value)"
+            [title]="opt.value === 'standard' ? (canDowngrade ? 'Downgrade to Standard (signed)' : 'Not possible while a lab value is still urgent') : 'Set automatically by the triage rules and the lab values'"
+            (click)="setAcuity(opt.value)"
+          >{{ opt.label }}</button>
+        </div>
+      </div>
+      <div class="plh__barcode">
+        <span class="material-symbols-outlined">science</span>
+        <span>Lab: <strong>{{ labStatus }}</strong></span>
+        <span>·</span>
+        <span class="material-symbols-outlined">radiology</span>
+        <span>Radiology: <strong>{{ radiologyStatus }}</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="plh__specimen">
+    <div class="plh__specimen-left">
+      <span class="plh__specimen-item">
+        <span class="material-symbols-outlined">bloodtype</span>
+        {{ progress }}
+      </span>
+    </div>
+    <div class="plh__specimen-sync">
+      <span class="material-symbols-outlined">sync</span>
+      Live · refreshes every 10 s
+    </div>
+  </div>
+</shui-card>

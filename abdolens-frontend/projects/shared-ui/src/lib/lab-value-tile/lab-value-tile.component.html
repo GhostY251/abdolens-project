@@ -1,0 +1,51 @@
+<div class="lab-tile" [ngClass]="isEmpty ? 'lab-tile--empty' : 'lab-tile--' + labValue.flag">
+  <div class="lab-tile__row">
+    <span class="lab-tile__label">{{ labValue.label }}</span>
+    <span class="lab-tile__flag" [ngClass]="isEmpty ? 'lab-tile__flag--empty' : 'lab-tile__flag--' + labValue.flag">
+      {{
+        isEmpty ? 'Not entered' :
+        labValue.flag === 'critical' ? 'CRITICAL ▲' :
+        labValue.flag === 'high' ? 'High ▲' :
+        labValue.flag === 'low' ? 'Low ▼' : 'Normal'
+      }}
+    </span>
+  </div>
+  <div class="lab-tile__value">
+    <input
+      *ngIf="editable"
+      type="text"
+      inputmode="decimal"
+      [placeholder]="placeholder"
+      [ngModel]="labValue.value"
+      (ngModelChange)="onValueInput($event)"
+    />
+    <span *ngIf="!editable">{{ labValue.value }}</span>
+    <span class="lab-tile__unit">{{ labValue.unit }}</span>
+  </div>
+  <div class="lab-tile__minmax" *ngIf="labValue.min != null || labValue.max != null">
+    <span class="lab-tile__minmax-item" *ngIf="labValue.min != null">
+      <span class="lab-tile__minmax-key">min</span>
+      <input
+        *ngIf="editable && minMaxEditable"
+        class="lab-tile__minmax-input"
+        type="text"
+        [ngModel]="labValue.min"
+        (ngModelChange)="onMinInput($event)"
+      />
+      <span *ngIf="!editable || !minMaxEditable" class="lab-tile__minmax-val">{{ labValue.min }}</span>
+    </span>
+    <span class="lab-tile__minmax-item" *ngIf="labValue.max != null">
+      <span class="lab-tile__minmax-key">max</span>
+      <input
+        *ngIf="editable && minMaxEditable"
+        class="lab-tile__minmax-input"
+        type="text"
+        [ngModel]="labValue.max"
+        (ngModelChange)="onMaxInput($event)"
+      />
+      <span *ngIf="!editable || !minMaxEditable" class="lab-tile__minmax-val">{{ labValue.max }}</span>
+    </span>
+  </div>
+  <span class="lab-tile__ref">Ref: {{ labValue.refRange }}</span>
+  <span class="lab-tile__note" *ngIf="labValue.note">{{ labValue.note }}</span>
+</div>

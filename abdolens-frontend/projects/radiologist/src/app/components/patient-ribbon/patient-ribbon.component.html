@@ -1,0 +1,27 @@
+<section class="pr">
+  <div class="pr__left">
+    <div class="pr__avatar">{{ initials }}</div>
+    <div>
+      <div class="pr__name-row">
+        <h1>{{ name }}</h1>
+        <span class="pr__bay">{{ bay }}</span>
+        <span class="pr__acuity" [ngClass]="'pr__acuity--' + acuity">{{ acuity | titlecase }}</span>
+      </div>
+      <p class="pr__ids">
+        <span>MRN: <strong>{{ mrn }}</strong></span>
+        <span>•</span>
+        <span>{{ idLabel }}: <strong>{{ accession }}</strong></span>
+      </p>
+      <p class="pr__allergies" *ngIf="allergies.length">
+        <span class="material-symbols-outlined">block</span>
+        Allergy: <strong>{{ allergies.join(', ') }}</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="pr__right">
+    <span class="pr__eyebrow">{{ orderingLabel }}</span>
+    <span class="pr__doctor">{{ orderingName }}</span>
+    <span class="pr__study">{{ orderedStudy }}</span>
+  </div>
+</section>

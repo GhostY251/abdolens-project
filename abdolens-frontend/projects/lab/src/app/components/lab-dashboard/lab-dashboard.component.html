@@ -1,0 +1,152 @@
+<div class="dash__top-bar">
+  <div class="dash__top-left">
+    <span class="dash__title">Emergency Laboratory Console</span>
+    <span class="dash__sync-pill">Live · refreshes every 10 s</span>
+    <span class="dash__analyzer">
+      <span class="material-symbols-outlined">biotech</span>
+      In the queue: <strong>{{ urgentItems.length }} urgent / critical · {{ routineItems.length }} routine</strong>
+    </span>
+  </div>
+  <div class="dash__top-right">
+    <span class="dash__turnaround">
+      <span class="material-symbols-outlined">history_toggle_off</span>
+      Free bays: <strong>{{ availableBays.length }} / {{ bays.length }}</strong>
+    </span>
+    <button type="button" class="dash__btn-primary" (click)="loadQueue(false); loadBays(); activeId && open(activeId)">
+      <span class="material-symbols-outlined">refresh</span> Refresh
+    </button>
+  </div>
+</div>
+
+<main class="dash__main">
+  <div class="dash__grid">
+    <div class="dash__col-left">
+      <app-lab-queue
+        [urgentItems]="urgentItems"
+        [routineItems]="routineItems"
+        [activeId]="activeId"
+        (select)="selectPatient($event)"
+        (acknowledgeWaiting)="selectPatient($event)"
+      ></app-lab-queue>
+    </div>
+
+    <div class="dash__col-center" *ngIf="detail as d; else empty">
+      <app-patient-lab-header
+        [name]="headerName"
+        [mrn]="d.patient.mrn"
+        [bay]="d.admission.bay?.code ?? ''"
+        [availableBays]="availableBays"
+        [arrival]="(d.admission.arrivedAt | date: 'HH:mm') ?? ''"
+        [orderingPhysician]="d.triage ? 'Nurse ' + d.triage.signedBy.fullName : '—'"
+        [protocol]="d.admission.arrivalMode === 'EMS' ? 'Arrived by ambulance' : 'Walk-in'"
+        [labStatus]="statusText.lab"
+        [radiologyStatus]="statusText.radiology"
+        [progress]="progressLine"
+        [acuity]="acuity"
+        [canDowngrade]="d.actions.canDowngrade"
+        [canAssignBay]="d.actions.canAssignBay"
+        (acuityChange)="onAcuityChange($event)"
+        (bayChange)="onBayChange($event)"
+      ></app-patient-lab-header>
+
+      <div class="dash__readonly" *ngIf="d.admission.readOnly">
+        <span class="material-symbols-outlined">lock</span> The doctor closed this visit: the lab data is read only.
+      </div>
+
+      <app-triage-context-card
+        *ngIf="d.triage as t"
+        [complaint]="t.chiefComplaint"
+        [painLine]="painLine"
+        [redFlags]="redFlags"
+        [savedBy]="t.signedBy.fullName + ' · ' + (t.signedAt | date: 'HH:mm')"
+        [suggestedLabs]="suggestedLabs"
+        [vitals]="vitals"
+      ></app-triage-context-card>
+
+      <ng-container *ngIf="alertMode as mode">
+        <app-critical-alert-card
+          *ngIf="!alertHidden"
+          [mode]="mode"
+          [acuity]="alertAcuity"
+          [triggers]="triggers"
+          [canForward]="d.actions.canForward"
+          [canComplete]="d.actions.canComplete"
+          [canDowngrade]="d.actions.canDowngrade"
+          [forwarded]="forwarded"
+          [abnormalCount]="summary.abnormal"
+          [busy]="loading"
+          (verifyAll)="verifyAll(form)"
+          (forwardAlert)="forward()"
+          (downgrade)="downgrade()"
+          (dismiss)="alertHidden = true"
+        ></app-critical-alert-card>
+        <button type="button" class="dash__alert-again" *ngIf="alertHidden" (click)="alertHidden = false">
+          <span class="material-symbols-outlined">notification_important</span> Show the lab alert again
+        </button>
+      </ng-container>
+
+      <app-lab-entry-form
+        #form
+        [acuity]="acuity"
+        [sourceCategories]="categories"
+        [editable]="d.actions.canAddResults"
+        [canComplete]="d.actions.canComplete"
+        [canReopen]="d.actions.canReopen"
+        [busy]="loading"
+        (valueEdited)="onValueEdited(form)"
+        (saveProgress)="saveProgress($event)"
+        (complete)="complete($event)"
+        (reopen)="reopen()"
+        (voidValue)="voidValue($event)"
+        (invalid)="showToast($event, 'warn')"
+      ></app-lab-entry-form>
+    </div>
+
+    <ng-template #empty>
+      <div class="dash__col-center dash__empty">
+        <span class="material-symbols-outlined">inbox</span>
+        <p>Queue is empty — no patients waiting for lab review.</p>
+      </div>
+    </ng-template>
+
+    <div class="dash__col-right" *ngIf="detail">
+      <app-downstream-integration
+        [radiologyStatus]="statusText.radiology"
+        [forwardNote]="forwardEvent?.note ?? null"
+        [forwardedBy]="forwardEvent ? forwardEvent.doneBy.fullName + ' · ' + (forwardEvent.doneAt | date: 'HH:mm') : ''"
+        [labEvents]="timeline"
+        [summary]="summary"
+      ></app-downstream-integration>
+    </div>
+  </div>
+</main>
+
+<shui-demo-footer text="Synthetic demo data · Clinical triage simulation"></shui-demo-footer>
+
+<!-- Note / reason box (forward, downgrade, void, reopen) -->
+<div class="dash__modal-backdrop" *ngIf="ask as a">
+  <div class="dash__modal">
+    <h3>{{ a.title }}</h3>
+    <textarea [(ngModel)]="a.text" [placeholder]="a.placeholder" rows="3"></textarea>
+    <div class="dash__modal-actions">
+      <button type="button" class="dash__btn-secondary" (click)="ask = null">Back</button>
+      <button type="button" class="dash__btn-primary" [class.dash__btn-danger]="a.danger" [disabled]="a.required && a.text.trim().length < 3" (click)="confirmAsk()">{{ a.confirm }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="dash__toast" *ngIf="toastVisible" [class]="'dash__toast dash__toast--' + toastTone">
+  <span class="material-symbols-outlined">
+    {{ toastTone === 'ok' ? 'check_circle' : (toastTone === 'warn' ? 'warning' : 'error') }}
+  </span>
+  <span>{{ toastMessage }}</span>
+</div>
+
+<!-- Loader -->
+<div class="dash__loader" *ngIf="loading">
+  <div class="dash__loader-card">
+    <div class="dash__spinner"></div>
+    <p>{{ loadingText }}</p>
+  </div>
+</div>

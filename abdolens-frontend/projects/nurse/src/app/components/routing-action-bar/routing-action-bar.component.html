@@ -1,0 +1,29 @@
+<shui-card>
+  <div class="rab__error" *ngIf="error">
+    <span class="material-symbols-outlined">error</span>
+    <span>{{ error }}</span>
+  </div>
+
+  <button type="button" class="rab__primary" (click)="route.emit()" [disabled]="busy">
+  <span>
+    {{ busy ? 'Saving…' : 'Save and Route Patient to Lab' }}
+  </span>
+  <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+
+  <div class="rab__secondary">
+    <button type="button" (click)="printWristband.emit()" [disabled]="!savedMrn" [title]="savedMrn ? '' : 'Save the patient first'">
+      <span class="material-symbols-outlined">print</span>
+      Print Wristband
+    </button>
+    <button type="button" (click)="clearForm.emit()" [disabled]="busy">
+      <span class="material-symbols-outlined">refresh</span>
+      Clear Form
+    </button>
+  </div>
+
+  <div class="rab__meta">
+    <span>Arrival time is stamped on save</span>
+    <span>* Name, date of birth and complaint are required</span>
+  </div>
+</shui-card>

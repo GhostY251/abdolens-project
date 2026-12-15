@@ -1,0 +1,18 @@
+<div class="timeline">
+  <h3 class="timeline__title">{{ title }}</h3>
+  <div class="timeline__track">
+    <div class="timeline__item" *ngFor="let e of events">
+      <span
+        class="timeline__dot"
+        [ngClass]="'timeline__dot--' + (e.dotColor || 'secondary')"
+        [class.timeline__dot--active]="e.active"
+      >
+        <span class="timeline__dot-ping" *ngIf="e.active"></span>
+      </span>
+      <div class="timeline__content">
+        <span class="timeline__time" [class.timeline__time--bold]="e.emphasis">{{ e.time }}</span>
+        <p [class.timeline__text--bold]="e.emphasis">{{ e.text }}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,345 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.lq {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: t.$space-sm;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+
+    .material-symbols-outlined { color: t.$primary; font-size: 20px; }
+
+    h2 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+  }
+
+  &__count {
+    font-family: t.$font-mono;
+    font-size: t.$fs-mono-value;
+    color: t.$secondary;
+  }
+
+  &__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: t.$space-sm;
+
+    .material-symbols-outlined {
+      position: absolute;
+      left: 10px;
+      font-size: 16px;
+      color: t.$secondary;
+    }
+
+    input {
+      width: 100%;
+      height: 32px;
+      padding: 0 12px 0 32px;
+      border: none;
+      border-radius: t.$radius-lg;
+      background: t.$surface-container-low;
+      font-family: t.$font-body;
+      font-size: t.$fs-body-sm;
+
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 1px t.$primary-container;
+      }
+    }
+  }
+
+  &__filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: t.$surface-container-low;
+    padding: 4px;
+    border-radius: t.$radius-lg;
+
+    button {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: t.$radius-default;
+      font-family: t.$font-body;
+      font-size: t.$fs-label-sm;
+      color: t.$secondary;
+      cursor: pointer;
+
+      &.active {
+        background: t.$surface-container-lowest;
+        color: t.$tertiary-container;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+    }
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: t.$space-sm;
+    margin-top: t.$space-md;
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px;
+  }
+
+  &__section-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: t.$radius-full;
+
+    &--urgent { background: t.$tertiary-container; }
+    &--routine { background: t.$secondary; }
+  }
+
+  &__section-title {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-caps;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: t.$tertiary-container;
+  }
+
+  &__section-count {
+    margin-left: auto;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+  }
+
+  &__card {
+    position: relative;
+    background: t.$surface-container-lowest;
+    border-radius: t.$radius-xl;
+    padding: 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+
+    &:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+    &--active { box-shadow: 0 0 0 2px t.$primary-container; }
+  }
+
+  &__card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  &__card-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__card-name {
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 700;
+    color: t.$on-surface;
+  }
+
+  &__card-age {
+    font-family: t.$font-mono;
+    font-size: 13px;
+    color: t.$secondary;
+    font-weight: 500;
+  }
+
+  &__card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+  }
+
+  &__card-bay {
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: t.$surface-container;
+    font-weight: 600;
+  }
+
+  &__card-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: t.$surface-container-high;
+    color: t.$on-surface-variant;
+    font-family: t.$font-body;
+    font-size: 11px;
+    margin-bottom: 8px;
+
+    .material-symbols-outlined { font-size: 14px; }
+  }
+
+  &__card-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: t.$radius-full;
+    background: t.$primary-container;
+  }
+
+  &__card-complaint {
+    margin: 0;
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$secondary;
+    line-height: 1.4;
+  }
+}
+
+/* Waiting-too-long alert on queue card */
+.lq__card--waiting-alert {
+  box-shadow: 0 0 0 2px #f59e0b;
+  border-left: 3px solid #d97706;
+}
+
+.lq__elapsed--alert {
+  color: #b45309;
+  font-weight: 700;
+}
+
+.lq__waiting-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+
+  .material-symbols-outlined {
+    font-size: 16px;
+    color: #d97706;
+  }
+}
+
+
+/* Top-of-queue pulse when a patient has waited too long */
+.lq__wait-indicator {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #fff7ed 0%, #fef3c7 100%);
+  box-shadow: 0 0 0 1px #fbbf24, 0 4px 12px rgba(217, 119, 6, 0.15);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  animation: lq-wait-glow 2s ease-in-out infinite;
+
+  .material-symbols-outlined {
+    font-size: 20px;
+    color: #d97706;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: linear-gradient(90deg, #ffedd5 0%, #fde68a 100%);
+  }
+}
+
+.lq__wait-pulse {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #f59e0b;
+  opacity: 0;
+  /* sits behind the icon; pure visual pulse ring */
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  animation: lq-wait-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.lq__wait-text {
+  flex: 1;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: #92400e;
+  font-weight: 500;
+
+  strong {
+    font-weight: 700;
+    font-size: 13px;
+  }
+}
+
+.lq__wait-action {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #d97706;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@keyframes lq-wait-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+    box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes lq-wait-glow {
+  0%, 100% { box-shadow: 0 0 0 1px #fbbf24, 0 4px 12px rgba(217, 119, 6, 0.12); }
+  50% { box-shadow: 0 0 0 2px #f59e0b, 0 6px 18px rgba(217, 119, 6, 0.28); }
+}
+
+
+.lq__card-bay--missing {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border: 1px dashed #f59e0b;
+}

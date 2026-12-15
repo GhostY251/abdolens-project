@@ -1,0 +1,294 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+@use '@shared-ui/styles/_mixins.scss' as m;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: t.$surface;
+  font-family: t.$font-body;
+  color: t.$on-surface;
+}
+
+.gateway-header,
+.gateway-footer {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: t.$space-md t.$space-2xl;
+  font-size: t.$fs-label-sm;
+  color: t.$on-surface-variant;
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+  }
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: t.$radius-full;
+  background: t.$primary;
+  animation: pulse 1.5s infinite;
+
+  &--sm { width: 6px; height: 6px; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.gateway-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: t.$space-xl t.$space-md;
+}
+
+.login-card {
+  @include m.card;
+  width: 100%;
+  max-width: 440px;
+  padding: t.$space-xl;
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__logo {
+    width: 64px;
+    height: 64px;
+    border-radius: t.$radius-xl;
+    background: t.$surface-container-low;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: t.$space-xs;
+    margin-bottom: t.$space-sm;
+
+    img { width: 100%; height: 100%; object-fit: contain; }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: t.$space-xs;
+  }
+
+  &__name {
+    font-size: t.$fs-headline-lg;
+    font-weight: 700;
+  }
+
+  &__version {
+    padding: 2px t.$space-xs;
+    border-radius: t.$radius-default;
+    background: t.$primary-fixed;
+    color: t.$on-primary-fixed;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__scope {
+    margin-top: t.$space-xs;
+    display: inline-flex;
+    align-items: center;
+    gap: t.$space-xs;
+    padding: 4px t.$space-sm;
+    border-radius: t.$radius-full;
+    background: t.$surface-container-low;
+    color: t.$primary;
+    @include m.label-caps;
+  }
+
+  h1 {
+    margin-top: t.$space-lg;
+    font-size: t.$fs-headline-md;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: t.$space-xs;
+    font-size: t.$fs-body-sm;
+    color: t.$on-surface-variant;
+  }
+}
+
+form {
+  margin-top: t.$space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-md;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: t.$fs-label-sm;
+    font-weight: 500;
+  }
+
+  &__label-row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__hint,
+  &__caption {
+    font-family: t.$font-mono;
+    font-size: 10px;
+    color: t.$on-surface-variant;
+  }
+
+  &__input {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .material-symbols-outlined {
+      position: absolute;
+      left: 12px;
+      font-size: 18px;
+      color: t.$secondary;
+    }
+
+    input {
+      width: 100%;
+      height: 40px;
+      padding: 0 40px;
+      border: none;
+      border-radius: t.$radius-default;
+      background: t.$surface-container-low;
+      font-size: t.$fs-body-md;
+      color: t.$on-surface;
+
+      &:focus {
+        outline: none;
+        background: t.$surface-container-lowest;
+        box-shadow: 0 0 0 2px t.$primary;
+      }
+    }
+
+    // The eye button sits inside the box, on the right, vertically centred.
+    button {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: t.$secondary;
+
+      // The icon rule above (position: absolute; left: 12px) is for the icons on the LEFT
+      // of the inputs. Inside the button it pushed the eye outside the box.
+      .material-symbols-outlined {
+        position: static;
+      }
+    }
+  }
+}
+
+.error-alert {
+  display: flex;
+  align-items: center;
+  gap: t.$space-sm;
+  padding: 10px;
+  border-radius: t.$radius-default;
+  background: t.$error-container;
+  color: t.$on-error-container;
+  font-size: t.$fs-body-sm;
+
+  button { margin-left: auto; background: none; border: none; cursor: pointer; color: t.$error; }
+}
+
+.submit-btn {
+  height: 44px;
+  border: none;
+  border-radius: t.$radius-default;
+  background: t.$primary-container;
+  color: t.$on-primary;
+  font-size: t.$fs-headline-sm;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.$space-sm;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover { background: t.$primary; }
+  &:disabled { opacity: 0.8; cursor: not-allowed; }
+}
+
+.forgot {
+  text-align: center;
+  font-size: t.$fs-body-sm;
+  color: t.$on-surface-variant;
+}
+
+.badges {
+  width: 100%;
+  max-width: 440px;
+  margin-top: t.$space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-sm;
+
+  &__routing {
+    padding: t.$space-sm t.$space-md;
+    border-radius: t.$radius-default;
+    background: t.$surface-container-low;
+    color: t.$on-surface-variant;
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 0.04em;
+
+    strong { color: t.$primary; }
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: t.$space-xs;
+    font-size: 10px;
+    color: t.$secondary;
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px t.$space-sm;
+      border-radius: t.$radius-default;
+      background: t.$surface-container-low;
+    }
+  }
+}
+.info-alert {
+  background: #eff6ff !important;
+  color: #1e3a8a !important;
+  border-color: #bfdbfe !important;
+}

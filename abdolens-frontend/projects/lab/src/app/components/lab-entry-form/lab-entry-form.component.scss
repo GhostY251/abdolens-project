@@ -1,0 +1,158 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.lf {
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: t.$space-md;
+
+    h2 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+
+    p {
+      margin: 2px 0 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-body-sm;
+      color: t.$secondary;
+    }
+  }
+
+  &__count {
+    padding: 4px 10px;
+    border-radius: t.$radius-default;
+    background: t.$surface-container;
+    color: t.$secondary;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  &__category {
+    border-radius: t.$radius-xl;
+    background: t.$surface-container-low;
+    padding: t.$space-sm;
+    margin-bottom: t.$space-sm;
+  }
+
+  &__category-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    margin-bottom: t.$space-xs;
+    gap: 8px;
+
+    &--btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 0;
+
+      &:hover {
+        .lf__chevron { color: t.$primary-container; }
+      }
+    }
+  }
+
+  &__category-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 600;
+    color: t.$on-surface;
+    flex-shrink: 0;
+
+    .material-symbols-outlined { color: t.$tertiary-container; font-size: 18px; }
+  }
+
+  &__category-tag {
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: t.$error-container;
+    color: t.$on-error-container;
+    font-family: t.$font-body;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  &__category-count {
+    padding: 1px 7px;
+    border-radius: t.$radius-full;
+    background: t.$surface-container;
+    color: t.$secondary;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__category-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__category-sub {
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__chevron {
+    font-size: 22px;
+    color: t.$secondary;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+
+    &.open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: t.$space-sm;
+    margin-top: t.$space-sm;
+  }
+}
+
+// ---- footer: save buttons + void (added for the real API)
+.lf__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(t.$outline-variant, 0.5);
+}
+.lf__spacer { flex: 1; }
+.lf__typed { font-size: 12px; font-weight: 600; color: #92400e; }
+.lf__void {
+  display: flex; align-items: center; gap: 0.4rem; font-size: 12px; color: t.$secondary;
+  select { padding: 0.35rem 0.5rem; border-radius: t.$radius-default; border: 1px solid t.$outline-variant; background: t.$surface-container-low; font: 12px t.$font-body; }
+}
+.lf__btn-primary, .lf__btn-secondary, .lf__btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.35rem; border: 0; cursor: pointer;
+  padding: 0.55rem 1rem; border-radius: t.$radius-lg; font: 600 13px t.$font-body;
+  .material-symbols-outlined { font-size: 18px; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+.lf__btn-primary { background: t.$primary-container; color: #fff; &:hover:not(:disabled) { background: t.$primary; } }
+.lf__btn-secondary { background: t.$surface-container-high; color: t.$primary; &:hover:not(:disabled) { background: t.$secondary-container; } }
+.lf__btn-ghost { background: transparent; color: t.$tertiary; padding: 0.35rem 0.6rem; }

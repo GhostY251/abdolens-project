@@ -1,0 +1,120 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.ps {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+
+    .material-symbols-outlined { color: t.$tertiary-container; font-size: 20px; }
+
+    h2 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 700;
+      color: t.$on-surface;
+    }
+  }
+
+  &__scale-label {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-caps;
+    text-transform: uppercase;
+    color: t.$secondary;
+  }
+
+  &__hint {
+    margin: 2px 0 t.$space-md;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$secondary;
+  }
+
+  &__strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  &__btn {
+    height: 48px;
+    border: none;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    color: t.$secondary;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &:hover { background: t.$surface-container; }
+
+    &-num {
+      font-family: t.$font-mono;
+      font-size: t.$fs-mono-metric;
+      font-weight: 700;
+    }
+
+    &-label {
+      font-family: t.$font-body;
+      font-size: 9px;
+      text-transform: uppercase;
+      color: rgba(t.$secondary, 0.6);
+    }
+
+    &--active {
+      background: t.$tertiary-container;
+      color: t.$on-tertiary;
+      box-shadow: 0 0 0 2px rgba(t.$tertiary-container, 0.3);
+      transform: scale(1.05);
+
+      .ps__btn-label { color: rgba(255, 255, 255, 0.9); }
+    }
+  }
+
+  &__banner {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: t.$radius-lg;
+    background: rgba(t.$error-container, 0.4);
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+    flex-wrap: wrap;
+
+    .material-symbols-outlined { color: t.$tertiary-container; font-size: 18px; }
+
+    &-title {
+      font-family: t.$font-body;
+      font-size: t.$fs-label-md;
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+
+    &-sep { color: rgba(t.$secondary, 0.4); }
+
+    &-note {
+      font-family: t.$font-body;
+      font-size: t.$fs-body-sm;
+      color: t.$secondary;
+    }
+
+    &-priority {
+      margin-left: auto;
+      font-family: t.$font-body;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: t.$tertiary-container;
+    }
+  }
+}

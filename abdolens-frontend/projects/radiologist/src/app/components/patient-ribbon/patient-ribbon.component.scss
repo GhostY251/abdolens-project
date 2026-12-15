@@ -1,0 +1,75 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.pr {
+  background: t.$surface-container-lowest; border-radius: t.$radius-xl; padding: t.$space-md;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: t.$space-sm;
+
+  &__left { display: flex; align-items: center; gap: t.$space-md; }
+
+  &__avatar {
+    width: 40px; height: 40px; border-radius: t.$radius-lg; background: t.$primary-container; color: t.$on-primary;
+    display: flex; align-items: center; justify-content: center; font-family: t.$font-body; font-weight: 700; font-size: 16px;
+  }
+
+  &__name-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    h1 { margin: 0; font-family: t.$font-body; font-size: 20px; font-weight: 700; color: t.$on-surface; }
+  }
+
+  &__bay {
+    padding: 2px 8px; border-radius: t.$radius-default; background: t.$primary-container; color: t.$on-primary;
+    font-family: t.$font-mono; font-size: 11px; font-weight: 600;
+  }
+
+  &__acuity {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: t.$font-body;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    &--critical {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    &--urgent {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+    &--standard {
+      background: t.$surface-container;
+      color: t.$secondary;
+      border: 1px solid rgba(t.$outline-variant, 0.4);
+    }
+  }
+
+  &__ids {
+    margin: 2px 0 0; display: flex; align-items: center; gap: 8px;
+    font-family: t.$font-mono; font-size: 12px; color: t.$secondary;
+    strong { color: t.$on-surface; font-weight: 600; }
+  }
+
+  &__right { display: flex; flex-direction: column; text-align: right; }
+
+  &__eyebrow {
+    font-family: t.$font-body; font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: t.$secondary;
+  }
+  &__doctor { font-family: t.$font-body; font-size: 16px; font-weight: 600; color: t.$on-surface; }
+  &__study { font-family: t.$font-body; font-size: 13px; font-weight: 500; color: t.$primary; }
+}
+
+.pr__allergies {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #ba1a1a;
+  .material-symbols-outlined { font-size: 15px; }
+}

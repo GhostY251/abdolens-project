@@ -1,0 +1,220 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+:host {
+  display: block;
+}
+
+.cc__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: t.$space-sm;
+}
+
+.cc__title {
+  display: flex;
+  align-items: center;
+  gap: t.$space-sm;
+
+  .material-symbols-outlined {
+    color: t.$primary-container;
+    font-size: 20px;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 700;
+    color: t.$on-surface;
+  }
+}
+
+.cc__onset {
+  font-family: t.$font-body;
+  font-size: t.$fs-label-caps;
+  text-transform: uppercase;
+  color: t.$secondary;
+}
+
+/* The important part – soft filled field, no border */
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: none;                          /* removes the black border */
+  border-radius: t.$radius-lg;
+  background: t.$surface-container-low;  /* soft filled background */
+  font-family: t.$font-body;
+  font-size: t.$fs-body-md;
+  line-height: 1.5;
+  color: t.$on-surface;
+  resize: none;
+  margin-bottom: t.$space-md;
+  min-height: 64px;                      /* comfortable 2-line height */
+
+  &:focus {
+    outline: none;
+    background: t.$surface-container-lowest;
+    box-shadow: 0 0 0 2px rgba(t.$primary-container, 0.2);
+  }
+
+  &::placeholder {
+    color: t.$secondary;
+  }
+}
+
+.cc__label {
+  display: block;
+  margin-bottom: t.$space-sm;
+  font-family: t.$font-body;
+  font-size: t.$fs-label-caps;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: t.$secondary;
+}
+
+.cc__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-sm;
+}
+
+.cc__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: t.$radius-lg;
+  background: t.$surface-container-low;
+  color: t.$secondary;
+  font-family: t.$font-body;
+  font-size: t.$fs-label-md;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background: t.$surface-container;
+    color: t.$on-surface;
+  }
+
+  &--active {
+    background: t.$primary-container;
+    color: t.$on-primary;
+    font-weight: 600;
+  }
+}
+// … keep your existing .cc__header, textarea, .cc__pills styles …
+
+.cc__location {
+  margin-top: t.$space-md;
+  margin-bottom: t.$space-md;
+}
+
+.cc__location-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: t.$space-sm;
+}
+
+.cc__sub-label {
+  font-family: t.$font-body;
+  font-size: t.$fs-label-sm;
+  color: t.$secondary;
+}
+
+.cc__quadrants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cc__quad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  border: none;
+  border-radius: t.$radius-lg;
+  background: t.$surface-container-low;
+  color: t.$secondary;
+  font-family: t.$font-body;
+  font-size: t.$fs-label-md;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  .material-symbols-outlined { font-size: 16px; }
+
+  &:hover {
+    background: t.$surface-container;
+    color: t.$on-surface;
+  }
+
+  &--active {
+    background: t.$primary-container;
+    color: t.$on-primary;
+    font-weight: 600;
+  }
+}
+
+.cc__regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc__region {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: t.$radius-full;
+  background: t.$surface-container-low;
+  color: t.$secondary;
+  font-family: t.$font-body;
+  font-size: t.$fs-label-sm;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: t.$surface-container;
+    color: t.$on-surface;
+  }
+
+  &--active {
+    background: t.$primary-container;
+    color: t.$on-primary;
+  }
+}
+
+/* Onset hours box, inside the original onset chip */
+.cc__onset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cc__onset-input {
+  width: 3.2em;
+  padding: 0 2px;
+  border: none;
+  border-bottom: 1px dashed currentColor;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+}

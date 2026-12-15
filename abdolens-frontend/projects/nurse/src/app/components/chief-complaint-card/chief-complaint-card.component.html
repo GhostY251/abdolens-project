@@ -1,0 +1,78 @@
+<shui-card>
+  <div class="cc__header">
+    <div class="cc__title">
+      <span class="material-symbols-outlined">clinical_notes</span>
+      <h2>Chief Complaint &amp; Clinical Presentation</h2>
+    </div>
+    <label class="cc__onset">
+      Onset:
+      <input type="number" min="0" step="0.5" class="cc__onset-input" [(ngModel)]="onsetHours" placeholder="—" />
+      hrs ago
+    </label>
+  </div>
+
+  <textarea rows="2" [(ngModel)]="complaintText" placeholder="Chief complaint, in the patient's words *"></textarea>
+
+  <span class="cc__label">Presenting Associated Symptoms (Tap to toggle)</span>
+  <div class="cc__pills">
+    <button
+      type="button"
+      *ngFor="let s of symptoms"
+      class="cc__pill"
+      [class.cc__pill--active]="s.selected"
+      (click)="toggle(s)"
+    >
+      <span class="material-symbols-outlined">{{ s.selected ? 'check' : 'add' }}</span>
+      {{ s.label }}
+    </button>
+  </div>
+
+  <!-- NEW: Pain Location -->
+  <div class="cc__location">
+    <div class="cc__location-header">
+      <span class="cc__label">Pain Location</span>
+      <span class="cc__sub-label">Abdominal Quadrants &amp; Regions</span>
+    </div>
+
+    <div class="cc__quadrants">
+      <button
+        type="button"
+        *ngFor="let q of quadrants"
+        class="cc__quad"
+        [class.cc__quad--active]="q.selected"
+        (click)="toggleQuad(q)"
+      >
+        <span class="material-symbols-outlined" *ngIf="q.selected">check</span>
+        {{ q.label }}
+      </button>
+    </div>
+
+    <div class="cc__regions">
+      <button
+        type="button"
+        *ngFor="let r of regions"
+        class="cc__region"
+        [class.cc__region--active]="r.selected"
+        (click)="toggleRegion(r)"
+      >
+        {{ r.label }}
+      </button>
+    </div>
+  </div>
+
+  <!-- NEW: Other Findings -->
+  <span class="cc__label">Other Findings</span>
+  <textarea
+    rows="2"
+    placeholder="Describe any other signs not covered above (skin changes, bruising, distension, etc.)"
+    [(ngModel)]="otherFindings"
+  ></textarea>
+
+  <span class="cc__label">Doctor's Lab Order (the lab reads it)</span>
+  <textarea
+    rows="1"
+    maxlength="500"
+    placeholder="e.g. CBC, CRP, LFTs, lipase"
+    [(ngModel)]="labOrder"
+  ></textarea>
+</shui-card>

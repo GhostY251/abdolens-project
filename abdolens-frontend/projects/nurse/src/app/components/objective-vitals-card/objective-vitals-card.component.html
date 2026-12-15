@@ -1,0 +1,133 @@
+<shui-card>
+  <div class="ov__header">
+    <div class="ov__title">
+      <span class="material-symbols-outlined">monitor_heart</span>
+      <h2>Objective Vitals</h2>
+    </div>
+    <div class="ov__sync">
+      <span class="material-symbols-outlined">edit_note</span>
+      Manual Entry
+    </div>
+  </div>
+  <p class="ov__hint">Type what you measure. An empty box means "not measured".</p>
+
+  <div class="ov__grid">
+  <!-- Normal tiles (HR, BP, Temp, SpO2) -->
+<div
+  class="ov__tile"
+  [ngClass]="'ov__tile--' + v.flag"
+  *ngFor="let v of vitals"
+  [class.ov__tile--wide]="v.label === 'Respiratory Rate'"
+>
+  <!-- ===== Respiratory Rate – special layout ===== -->
+  <ng-container *ngIf="v.label === 'Respiratory Rate'; else normalTile">
+    <div class="ov__rr">
+      <div class="ov__rr-left">
+        <span class="ov__tile-label">Respiratory Rate</span>
+        <div class="ov__tile-value">
+          <input type="text" inputmode="numeric" placeholder="—" [(ngModel)]="v.value" (ngModelChange)="onVitalChange(v)" />
+          <span class="ov__tile-unit">{{ v.unit }}</span>
+        </div>
+      </div>
+      <div class="ov__rr-right">
+        <span
+          class="ov__tile-flag"
+          [class.ov__tile-flag--normal]="v.flag === 'normal'"
+        >
+          {{ v.flagLabel }}
+        </span>
+        <span class="ov__tile-ref" *ngIf="v.refNote">{{ v.refNote }}</span>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ===== Normal tile layout ===== -->
+  <ng-template #normalTile>
+    <div class="ov__tile-top">
+      <span class="ov__tile-label">{{ v.label }}</span>
+      <span
+        class="ov__tile-flag"
+        [class.ov__tile-flag--normal]="v.flag === 'normal'"
+      >
+        {{ v.flagLabel }}
+      </span>
+    </div>
+    <div class="ov__tile-value">
+      <input type="text" placeholder="—" [(ngModel)]="v.value" (ngModelChange)="onVitalChange(v)" />
+      <span class="ov__tile-unit">{{ v.unit }}</span>
+    </div>
+    <div class="ov__progress" *ngIf="v.progress !== undefined">
+      <div
+        class="ov__progress-fill"
+        [style.width.%]="v.progress"
+        [class.ov__progress-fill--high]="v.flag === 'high' || v.flag === 'critical'"
+      ></div>
+    </div>
+    <span class="ov__tile-ref" *ngIf="v.refNote">{{ v.refNote }}</span>
+    <label class="ov__tile-ref ov__fio2" *ngIf="v.label === 'Oxygen Sat (SpO2)'">
+      FiO2:
+      <input type="number" min="21" max="100" [(ngModel)]="fio2" (ngModelChange)="onVitalChange(v)" />%
+      {{ fio2 > 21 ? '(On oxygen)' : '(Ambient)' }}
+    </label>
+  </ng-template>
+</div>
+  </div>
+
+<div class="ov__anthro">
+  <div class="ov__anthro-header">
+    <span class="material-symbols-outlined">straighten</span>
+    <span>Body Measurements (Anthropometrics)</span>
+    <span class="ov__anthro-header-sync">BMI calculated automatically</span>
+  </div>
+
+  <div class="ov__anthro-grid">
+    <!-- Height -->
+    <div class="ov__tile">
+      <div class="ov__tile-top">
+        <span class="ov__tile-label">Height</span>
+        <span class="ov__tile-flag ov__tile-flag--normal">{{ heightIn ? 'Recorded' : 'Not measured' }}</span>
+      </div>
+      <div class="ov__tile-value">
+        <input type="number" placeholder="—" [(ngModel)]="heightIn" />
+        <span class="ov__tile-unit">in</span>
+      </div>
+      <span class="ov__tile-ref">
+        {{ heightIn ? heightFeet + "'" + heightInches + '" · ' + heightCm + ' cm' : 'inches' }}
+      </span>
+    </div>
+
+    <!-- Weight -->
+    <div class="ov__tile">
+      <div class="ov__tile-top">
+        <span class="ov__tile-label">Weight</span>
+        <span class="ov__tile-flag ov__tile-flag--normal">{{ weightLbs ? 'Recorded' : 'Not measured' }}</span>
+      </div>
+      <div class="ov__tile-value">
+        <input type="number" placeholder="—" [(ngModel)]="weightLbs" />
+        <span class="ov__tile-unit">lbs</span>
+      </div>
+      <span class="ov__tile-ref">
+        {{ weightLbs ? weightKg + ' kg' : 'pounds' }}
+      </span>
+    </div>
+
+    <!-- BMI – auto calculated -->
+    <div class="ov__tile" [ngClass]="'ov__tile--' + bmiFlag">
+  <div class="ov__tile-top">
+    <span class="ov__tile-label">BMI</span>
+    <span
+      class="ov__tile-flag"
+      [class.ov__tile-flag--normal]="bmiFlag === 'normal'"
+    >
+      {{ bmiFlagLabel }}
+    </span>
+  </div>
+  <div class="ov__tile-value">
+    <span class="ov__bmi-value">{{ bmi || '—' }}</span>
+    <span class="ov__tile-unit">kg/m²</span>
+  </div>
+  <span class="ov__tile-ref">Normal: 18.5 – 24.9</span>
+</div>
+  </div>
+</div>
+</shui-card>

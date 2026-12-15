@@ -1,0 +1,29 @@
+<section class="mc">
+  <div class="mc__header">
+    <div>
+      <h3>Reconciled Medications</h3>
+      <span class="mc__sub">Verified with patient at {{ verifiedAt }}</span>
+    </div>
+    <span class="material-symbols-outlined mc__icon">medication</span>
+  </div>
+
+  <div class="mc__list">
+    <div class="mc__item" *ngFor="let m of medications">
+      <div class="mc__item-text">
+        <span class="mc__item-name">{{ m.name }}</span>
+        <span class="mc__item-detail">{{ m.detail }}</span>
+      </div>
+      <span class="mc__item-tag">{{ m.tag }}</span>
+    </div>
+  </div>
+
+  <div class="mc__nsaid">
+    <span class="material-symbols-outlined">info</span>
+    <span>{{ nsaidNote }}</span>
+  </div>
+</section>
+
+<div class="mc-compliance">
+  <span class="material-symbols-outlined">policy</span>
+  <p>{{ complianceNote }}</p>
+</div>

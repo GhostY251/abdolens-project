@@ -1,0 +1,20 @@
+<shui-card>
+  <div class="rf__header">
+    <div class="rf__title">
+      <span class="material-symbols-outlined">shield_with_heart</span>
+      <h2>Abdominal Red Flags (Immediate Surgical Alert)</h2>
+    </div>
+    <span class="rf__count">{{ activeCount }} active flags</span>
+  </div>
+  <p class="rf__hint">Triage nurse clinical evaluation for acute peritonism &amp; vascular collapse · Any red flag makes the patient Critical</p>
+
+  <div class="rf__grid">
+    <label class="rf__item" *ngFor="let f of flags">
+      <input type="checkbox" [checked]="f.checked" (change)="toggle(f)" />
+      <div class="rf__item-text">
+        <span class="rf__item-label">{{ f.label }}</span>
+        <span class="rf__item-desc">{{ f.description }}</span>
+      </div>
+    </label>
+  </div>
+</shui-card>

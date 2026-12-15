@@ -1,0 +1,24 @@
+<section class="bcs">
+  <div class="bcs__inner">
+    <div class="bcs__trail">
+      <span class="bcs__crumb">Priority Queue</span>
+      <span class="material-symbols-outlined bcs__chevron">chevron_right</span>
+      <span class="bcs__crumb">Case Review (Bay 04)</span>
+      <span class="material-symbols-outlined bcs__chevron">chevron_right</span>
+      <span class="bcs__current">{{ patientLabel }}</span>
+      <span class="bcs__mrn">({{ mrn }})</span>
+    </div>
+
+    <div class="bcs__actions">
+      <button type="button" class="bcs__back" (click)="back.emit()">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span>{{ currentCaseLabel }}</span>
+      </button>
+      <div class="bcs__divider"></div>
+      <div class="bcs__sync">
+        <span class="material-symbols-outlined">sync</span>
+        <span>FHIR Synced {{ syncedAt }}</span>
+      </div>
+    </div>
+  </div>
+</section>

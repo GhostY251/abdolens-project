@@ -1,0 +1,18 @@
+<div class="patient-banner">
+  <div class="patient-banner__main">
+    <div class="patient-banner__avatar">{{ initials }}</div>
+    <div class="patient-banner__info">
+      <div class="patient-banner__name-row">
+        <h1>{{ patient.name }}, {{ patient.age }} {{ patient.sex }}</h1>
+        <span class="patient-banner__mrn">MRN: {{ patient.mrn }}</span>
+        <span class="patient-banner__bay">{{ patient.bay }}</span>
+      </div>
+      <p class="patient-banner__meta" *ngIf="extraInfoLine">{{ extraInfoLine }}</p>
+    </div>
+  </div>
+
+  <div class="patient-banner__badges">
+    <shui-status-badge [level]="patient.acuity" icon="warning"></shui-status-badge>
+    <shui-allergy-badge *ngIf="allergy" [allergy]="allergy"></shui-allergy-badge>
+  </div>
+</div>

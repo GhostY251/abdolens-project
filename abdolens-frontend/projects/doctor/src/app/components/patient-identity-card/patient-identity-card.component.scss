@@ -1,0 +1,328 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.pic-return {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: t.$radius-xl;
+  border: none;
+  background: t.$primary;
+  color: t.$on-primary;
+  font-family: t.$font-body;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: background 0.15s;
+
+  &:hover { background: t.$primary-container; }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__label { font-weight: 600; }
+
+  .material-symbols-outlined { font-size: 18px; }
+}
+
+.pic {
+  background: t.$surface-container-lowest;
+  border-radius: 14px;
+  padding: t.$space-lg;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-md;
+  margin-top: t.$space-sm;
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  &__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: t.$radius-xl;
+    background: t.$surface-container-high;
+    color: t.$primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-md;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  &__name-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+
+    h1 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-md;
+      font-weight: 700;
+      color: t.$on-surface;
+    }
+  }
+
+  &__full-name {
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$secondary;
+  }
+
+  &__demo {
+    font-family: t.$font-body;
+    font-size: 13px;
+    color: t.$secondary;
+  }
+
+  &__id-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  &__mrn {
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: t.$surface-container;
+    color: t.$on-surface-variant;
+    font-family: t.$font-mono;
+    font-size: 11px;
+  }
+
+  &__blood {
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: rgba(t.$error-container, 0.6);
+    color: t.$on-error-container;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__divider {
+    height: 1px;
+    width: 100%;
+    background: rgba(t.$surface-variant, 0.6);
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  &__detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: t.$space-sm;
+  }
+
+  &__detail-label {
+    color: t.$secondary;
+    font-family: t.$font-body;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  &__detail-value {
+    font-family: t.$font-mono;
+    color: t.$on-surface;
+    font-weight: 500;
+    text-align: right;
+
+    &--mono {
+      font-size: 11px;
+      color: t.$secondary;
+      font-weight: 400;
+    }
+  }
+
+  &__coverage {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: t.$font-body;
+    font-size: 13px;
+    color: t.$primary;
+    font-weight: 500;
+
+    .material-symbols-outlined { font-size: 14px; }
+  }
+
+  &__safety {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__safety-title {
+    font-family: t.$font-body;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: t.$secondary;
+  }
+
+  &__allergy {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px;
+    border-radius: t.$radius-lg;
+    background: rgba(t.$tertiary-fixed, 0.4);
+
+    > .material-symbols-outlined {
+      font-size: 18px;
+      color: t.$tertiary;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+  }
+
+  &__allergy-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__allergy-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__allergy-name {
+    font-family: t.$font-body;
+    font-size: 13px;
+    font-weight: 700;
+    color: t.$on-tertiary-fixed;
+  }
+
+  &__allergy-severity {
+    padding: 1px 6px;
+    border-radius: t.$radius-default;
+    background: t.$tertiary-container;
+    color: t.$on-tertiary;
+    font-family: t.$font-mono;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  &__allergy-note {
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$on-tertiary-fixed-variant;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  &__chronics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  &__chronic {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container;
+    color: t.$on-surface;
+    font-family: t.$font-body;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  &__chronic-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: t.$radius-full;
+    background: t.$secondary;
+  }
+}
+
+.pic-code {
+  margin-top: t.$space-sm;
+  background: t.$surface-container-lowest;
+  border-radius: 14px;
+  padding: t.$space-md;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    color: t.$primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .material-symbols-outlined { font-size: 20px; }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-family: t.$font-body;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: t.$secondary;
+  }
+
+  &__value {
+    font-family: t.$font-body;
+    font-size: 13px;
+    font-weight: 700;
+    color: t.$on-surface;
+  }
+
+  &__date {
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+    background: t.$surface-container;
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+  }
+}

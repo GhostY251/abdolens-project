@@ -1,0 +1,119 @@
+<div class="vt-banner">
+  <span class="material-symbols-outlined">history_edu</span>
+  <p>
+    Approved diagnostic decisions are retained in the longitudinal patient graph and automatically incorporated
+    into future differential calculations.
+  </p>
+</div>
+
+<div class="vt-bar">
+  <div class="vt-bar__left">
+    <h2>Visit History</h2>
+    <span class="vt-bar__count">{{ episodes.length }} episodes</span>
+  </div>
+  <div class="vt-bar__filter">
+    <button
+      type="button"
+      [class.vt-bar__filter-btn--active]="filter === 'all'"
+      class="vt-bar__filter-btn"
+      (click)="setFilter('all')"
+    >
+      All episodes
+    </button>
+    <button
+      type="button"
+      [class.vt-bar__filter-btn--active]="filter === 'abdominal'"
+      class="vt-bar__filter-btn"
+      (click)="setFilter('abdominal')"
+    >
+      Abdominal only (3)
+    </button>
+  </div>
+</div>
+
+<div class="vt-list">
+  <div class="vt-list__spine"></div>
+
+  <div class="vt-episode" *ngFor="let ep of visibleEpisodes">
+    <div class="vt-episode__node" [class.vt-episode__node--active]="ep.active">
+      <span class="vt-episode__node-dot" *ngIf="ep.active">
+        <span class="vt-episode__node-ping"></span>
+      </span>
+      <span class="vt-episode__node-dot vt-episode__node-dot--static" *ngIf="!ep.active"></span>
+    </div>
+
+    <div class="vt-card" [class.vt-card--active]="ep.active">
+      <span class="vt-card__accent" *ngIf="ep.active"></span>
+
+      <div class="vt-card__header">
+        <div class="vt-card__header-left">
+          <ng-container *ngIf="ep.active; else pastHeader">
+            <span class="vt-card__status-pill">
+              <span class="vt-card__status-dot"></span>
+              {{ ep.settingLabel }}
+            </span>
+            <span class="vt-card__date">{{ ep.dateLabel }}</span>
+          </ng-container>
+          <ng-template #pastHeader>
+            <span class="vt-card__date vt-card__date--strong">{{ ep.dateLabel }}</span>
+            <span class="vt-card__setting">· {{ ep.settingLabel }}</span>
+          </ng-template>
+        </div>
+
+        <span class="vt-card__status-tag" *ngIf="ep.statusTag">{{ ep.statusTag }}</span>
+        <span class="vt-card__match-tag vt-card__match-tag--matched" *ngIf="ep.matchTag === 'matched'">
+          <span class="material-symbols-outlined">check_circle</span>
+          AI suggestion matched
+        </span>
+        <span class="vt-card__match-tag vt-card__match-tag--changed" *ngIf="ep.matchTag === 'changed'">
+          <span class="material-symbols-outlined">tune</span>
+          Doctor changed diagnosis
+        </span>
+      </div>
+
+      <div class="vt-card__body" *ngIf="ep.complaint">
+        <span class="vt-card__body-label">{{ ep.complaintLabel }}</span>
+        <p class="vt-card__body-main">{{ ep.complaint }}</p>
+        <p class="vt-card__body-note" *ngIf="ep.complaintNote">{{ ep.complaintNote }}</p>
+      </div>
+
+      <div class="vt-card__body" *ngIf="ep.diagnosis">
+        <span class="vt-card__body-label">{{ ep.diagnosisLabel }}</span>
+        <p class="vt-card__body-main">{{ ep.diagnosis }}</p>
+        <p class="vt-card__body-note" *ngIf="ep.diagnosisNote">{{ ep.diagnosisNote }}</p>
+        <div class="vt-card__override" *ngIf="ep.overrideNote">
+          <strong>Clinical Override Note:</strong> {{ ep.overrideNote }}
+        </div>
+      </div>
+
+      <div class="vt-card__ai" *ngIf="ep.aiDifferential">
+        <div class="vt-card__ai-row">
+          <span class="vt-card__ai-label">
+            <span class="material-symbols-outlined">smart_toy</span>
+            {{ ep.aiDifferential.label }}
+          </span>
+          <span class="vt-card__ai-pct">{{ ep.aiDifferential.percent }}%</span>
+        </div>
+        <p class="vt-card__ai-note">{{ ep.aiDifferential.note }}</p>
+      </div>
+
+      <div class="vt-card__footer">
+        <span class="vt-card__approved" *ngIf="ep.active">
+          <span class="material-symbols-outlined">person</span>
+          Attending: {{ ep.approvedBy }}
+        </span>
+        <span class="vt-card__approved" *ngIf="!ep.active">
+          <span class="material-symbols-outlined" *ngIf="!ep.overrideNote">verified_user</span>
+          <span *ngIf="ep.overrideNote">Approved by <strong>{{ ep.approvedBy }}</strong></span>
+          <span *ngIf="!ep.overrideNote">Approved by <strong>{{ ep.approvedBy }}</strong></span>
+        </span>
+
+        <button type="button" class="vt-card__action">
+          <span class="material-symbols-outlined" *ngIf="ep.actionIcon">{{ ep.actionIcon }}</span>
+          <span>{{ ep.actionLabel }}</span>
+          <span class="material-symbols-outlined" *ngIf="ep.active">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

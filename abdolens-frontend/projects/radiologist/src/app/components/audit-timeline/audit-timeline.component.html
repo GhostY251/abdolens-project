@@ -1,0 +1,21 @@
+<section class="at">
+  <div class="at__head">
+    <div class="at__title">
+      <span class="material-symbols-outlined">history</span>
+      <h3>Event Timeline{{ bay ? ' · ' + bay : '' }}</h3>
+    </div>
+    <span class="at__hint">Audit Log</span>
+  </div>
+
+  <div class="at__list">
+    <p class="at__empty" *ngIf="!entries.length">No event yet.</p>
+    <div class="at__row" *ngFor="let e of entries">
+      <span class="at__time" [ngClass]="'at__time--' + e.tone">{{ e.time }}</span>
+      <p [class.at__text--medium]="e.tone === 'active'">
+        <span class="at__lead" *ngIf="e.lead">{{ e.lead }}</span>
+        {{ e.text }}
+        <span class="at__tail" *ngIf="e.tail">{{ e.tail }}</span>
+      </p>
+    </div>
+  </div>
+</section>

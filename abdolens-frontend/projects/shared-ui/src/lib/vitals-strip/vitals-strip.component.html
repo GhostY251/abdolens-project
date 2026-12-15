@@ -1,0 +1,18 @@
+<div class="vitals-strip" [class.vitals-strip--compact]="compact">
+  <div
+    class="vitals-strip__tile"
+    [ngClass]="'vitals-strip__tile--' + v.flag"
+    *ngFor="let v of vitals"
+  >
+    <div class="vitals-strip__top">
+      <span class="vitals-strip__label">{{ v.label }}</span>
+      <span class="vitals-strip__flag" *ngIf="v.flag !== 'normal'">
+        {{ v.flag === 'high' ? 'High ▲' : v.flag === 'low' ? 'Low ▼' : 'Critical' }}
+      </span>
+    </div>
+    <div class="vitals-strip__value">
+      {{ v.value }} <span class="vitals-strip__unit">{{ v.unit }}</span>
+    </div>
+    <span class="vitals-strip__note" *ngIf="v.note">{{ v.note }}</span>
+  </div>
+</div>

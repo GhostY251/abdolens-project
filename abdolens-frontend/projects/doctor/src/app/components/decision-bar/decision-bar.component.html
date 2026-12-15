@@ -1,0 +1,110 @@
+<section class="ab-card ab-card--sticky ab-stack">
+  <!-- CLOSED: what was decided -->
+  <ng-container *ngIf="data.decision as d; else openVisit">
+    <div class="ab-row ab-row--between">
+      <div class="ab-row">
+        <span class="ab-caps">Decision</span>
+        <strong *ngIf="d.final">{{ d.final.label }}<span *ngIf="d.final.otherText">: {{ d.final.otherText }}</span></strong>
+        <strong *ngIf="!d.final">Closed without diagnosis — {{ d.closeReason?.label }}</strong>
+        <span class="ab-chip" [class.ab-chip--ok]="d.badge === 'AI_MATCHED'" [class.ab-chip--urgent]="d.badge === 'DOCTOR_CHANGED'">{{ badgeText(d.badge) }}</span>
+        <span class="ab-chip" *ngIf="d.final?.amended">Amended</span>
+      </div>
+      <button *ngIf="data.actions.canAmend && mode !== 'amend'" type="button" class="ab-btn ab-btn--sm" (click)="mode = 'amend'; finalDisease = d.final?.disease ?? 'CHOLECYSTITIS'">
+        <span class="material-symbols-outlined">edit_note</span>Amend
+      </button>
+    </div>
+    <div class="ab-small ab-muted">
+      Signed by {{ d.decidedBy.fullName }} on {{ dateTime(d.decidedAt) }}.
+      <span *ngIf="d.ai">AI said {{ d.ai.topLabel }} ({{ percent(d.ai.topProbability) }}); the final answer was its #{{ d.ai.rankOfFinal ?? '–' }}.</span>
+      <span *ngIf="d.note"> Note: "{{ d.note }}"</span>
+    </div>
+    <div *ngFor="let a of d.amendments" class="ab-small">
+      <span class="ab-chip">Amendment</span> {{ a.label }}<span *ngIf="a.otherText">: {{ a.otherText }}</span> — "{{ a.reason }}" ({{ a.by.fullName }}, {{ dateTime(a.at) }})
+    </div>
+    <div *ngIf="mode === 'amend'" class="ab-stack">
+      <div class="ab-grid-2">
+        <select class="ab-select" [(ngModel)]="finalDisease">
+          <option *ngFor="let x of catalog?.diseases" [value]="x.disease">{{ x.label }}</option>
+        </select>
+        <input class="ab-input" *ngIf="finalDisease === 'OTHER'" [(ngModel)]="otherText" placeholder="Name of the diagnosis" />
+      </div>
+      <textarea class="ab-textarea" [(ngModel)]="amendReason" placeholder="Why does the diagnosis change? (required)"></textarea>
+      <div class="ab-row">
+        <span class="ab-spacer"></span>
+        <button type="button" class="ab-btn" (click)="mode = 'idle'">Cancel</button>
+        <button type="button" class="ab-btn ab-btn--primary" [disabled]="busy || amendReason.trim().length < 3 || (finalDisease === 'OTHER' && !otherText.trim())" (click)="sendAmend()">Sign amendment</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #openVisit>
+    <!-- Not mine yet -->
+    <div *ngIf="!data.admission.takenByMe" class="ab-row ab-row--between">
+      <span class="ab-small">
+        <span class="material-symbols-outlined">front_hand</span>
+        <ng-container *ngIf="data.admission.attending; else nobody">This case is held by <strong>{{ data.admission.attending.fullName }}</strong>. Take it over to decide.</ng-container>
+        <ng-template #nobody>Take this case to request radiology and to decide.</ng-template>
+      </span>
+      <button *ngIf="data.actions.canTake" type="button" class="ab-btn ab-btn--primary" [disabled]="busy" (click)="take.emit(false)">Take case</button>
+      <button *ngIf="data.actions.canTakeOver" type="button" class="ab-btn ab-btn--warn" [disabled]="busy" (click)="take.emit(true)">Take over</button>
+    </div>
+
+    <!-- Mine: decide -->
+    <ng-container *ngIf="data.admission.takenByMe">
+      <div class="ab-row ab-row--between">
+        <div class="ab-row" style="flex:1">
+          <span class="ab-caps">Diagnosis:</span>
+          <span *ngIf="top; else noAi" class="ab-chip ab-chip--primary" style="font-size:12px; padding:0.35rem 0.7rem">
+            {{ top.label }} ({{ percent(top.probability) }})
+          </span>
+          <ng-template #noAi><span class="ab-small ab-muted">No AI answer yet — use Edit to enter your diagnosis.</span></ng-template>
+        </div>
+        <div class="ab-row">
+          <button type="button" class="ab-btn" [class.ab-btn--primary]="mode === 'edit'" [disabled]="busy" (click)="mode = mode === 'edit' ? 'idle' : 'edit'">
+            <span class="material-symbols-outlined">edit</span>Edit
+          </button>
+          <button type="button" class="ab-btn ab-btn--primary" [disabled]="busy || !top || data.ai.state === 'RUNNING'" (click)="approve()"
+            [title]="data.ai.state === 'RUNNING' ? 'Wait for the AI to finish' : 'Sign the AI top answer as your diagnosis'">
+            <span class="material-symbols-outlined">check</span>Approve
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="mode === 'edit'" class="ab-stack" style="border-top:1px solid #dce9ff; padding-top:0.7rem">
+        <label class="ab-label">Select diagnosis</label>
+        <div class="ab-grid-2">
+          <select class="ab-select" [(ngModel)]="finalDisease">
+            <option *ngFor="let x of catalog?.diseases" [value]="x.disease">{{ x.label }}</option>
+          </select>
+          <input class="ab-input" [(ngModel)]="otherText" [disabled]="finalDisease !== 'OTHER'" placeholder="Specify if 'Other'…" />
+        </div>
+        <textarea class="ab-textarea" [(ngModel)]="note" rows="2" placeholder="Optional short clinical note…"></textarea>
+        <div class="ab-row">
+          <span class="ab-spacer"></span>
+          <button type="button" class="ab-btn ab-btn--primary" [disabled]="busy || !canSendEdit" (click)="sendEdit()">Sign this diagnosis</button>
+        </div>
+      </div>
+
+      <div *ngIf="mode === 'close'" class="ab-stack" style="border-top:1px solid #dce9ff; padding-top:0.7rem">
+        <label class="ab-label">Close the visit without a diagnosis</label>
+        <select class="ab-select" [(ngModel)]="closeReason">
+          <option *ngFor="let r of catalog?.closeReasons" [value]="r.reason">{{ r.label }}</option>
+        </select>
+        <textarea class="ab-textarea" [(ngModel)]="note" rows="2" [placeholder]="closeReason === 'OTHER' ? 'Write the reason (required)' : 'Optional note'"></textarea>
+        <div class="ab-row">
+          <span class="ab-spacer"></span>
+          <button type="button" class="ab-btn" (click)="mode = 'idle'">Cancel</button>
+          <button type="button" class="ab-btn ab-btn--danger" [disabled]="busy || (closeReason === 'OTHER' && !note.trim())" (click)="sendClose()">Close visit</button>
+        </div>
+      </div>
+
+      <div class="ab-row ab-small ab-muted">
+        <span class="material-symbols-outlined" style="font-size:14px">info</span>
+        Decisions are saved in the patient's history. Signing closes the visit.
+        <span class="ab-spacer"></span>
+        <button type="button" class="ab-btn ab-btn--sm ab-btn--ghost" *ngIf="mode !== 'close'" (click)="mode = 'close'">Close without diagnosis</button>
+        <button type="button" class="ab-btn ab-btn--sm ab-btn--ghost" [disabled]="busy" (click)="release.emit()">Release case</button>
+      </div>
+    </ng-container>
+  </ng-template>
+</section>

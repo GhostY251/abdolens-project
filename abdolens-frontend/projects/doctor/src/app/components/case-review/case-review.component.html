@@ -1,0 +1,78 @@
+<div class="ab-page">
+  <div class="ab-layout">
+    <aside class="ab-col">
+      <app-priority-queue-sidebar
+        [data]="queue"
+        [activeId]="activeId"
+        [loading]="loadingQueue"
+        (select)="open($event.admissionId)"
+        (openHistory)="openHistory($event.patient.id)"
+        (take)="onQueueTake($event)"
+      ></app-priority-queue-sidebar>
+    </aside>
+
+    <ng-container *ngIf="current as c; else placeholder">
+      <main class="ab-col">
+        <div class="ab-banner ab-banner--ok" *ngIf="c.admission.readOnly">
+          <span class="material-symbols-outlined">task_alt</span>
+          <span style="flex:1">This visit is closed. It is kept in the patient's history and can no longer be changed (only amended).</span>
+          <button type="button" class="ab-btn ab-btn--sm" *ngIf="queue?.queue?.length" (click)="nextPatient()">Next patient</button>
+        </div>
+        <div class="ab-row" style="justify-content:flex-end" *ngIf="c.patient.hasHistory">
+          <button type="button" class="ab-btn ab-btn--sm" (click)="openHistory(c.patient.id)">
+            <span class="material-symbols-outlined">history</span>History ({{ c.patient.historyVisits }} earlier visit{{ c.patient.historyVisits > 1 ? 's' : '' }})
+          </button>
+        </div>
+        <app-patient-dossier-hero [data]="c"></app-patient-dossier-hero>
+        <app-differential-diagnosis-card [ai]="c.ai" [canRerun]="c.actions.canRerunAi" [busy]="busy" (rerun)="rerunAi()"></app-differential-diagnosis-card>
+        <app-decision-bar
+          [data]="c"
+          [catalog]="catalog"
+          [busy]="busy"
+          (decide)="decide($event)"
+          (take)="take($event)"
+          (release)="release()"
+          (amend)="amend($event)"
+        ></app-decision-bar>
+      </main>
+
+      <aside class="ab-col ab-col-right">
+        <app-lab-results-panel [data]="c"></app-lab-results-panel>
+        <app-radiology-report-card [data]="c" [busy]="busy" (request)="requestRadiology($event)"></app-radiology-report-card>
+        <app-episode-timeline [events]="c.timeline" [arrivedAt]="c.admission.arrivedAt"></app-episode-timeline>
+      </aside>
+    </ng-container>
+
+    <ng-template #placeholder>
+      <main class="ab-col" style="grid-column: span 2">
+        <div class="ab-card ab-empty">
+          <ng-container *ngIf="loadingCase || loadingQueue; else nothing"><span class="ab-spinner"></span><p>Loading…</p></ng-container>
+          <ng-template #nothing>
+            <span class="material-symbols-outlined">{{ error ? 'error' : 'inbox' }}</span>
+            <p>{{ error ?? 'No open patient. New patients appear here as soon as the nurse saves them.' }}</p>
+          </ng-template>
+        </div>
+      </main>
+    </ng-template>
+  </div>
+</div>
+
+<div class="ab-backdrop" *ngIf="pendingDecision as p">
+  <div class="ab-modal">
+    <h2 class="ab-h2">Close the visit anyway?</h2>
+    <p class="ab-small" style="margin:0">
+      {{ p.lab && p.radiology ? 'The lab and radiology are' : p.lab ? 'The lab is' : 'Radiology is' }} still working on this visit.
+      Signing the decision closes the visit and stops their work.
+    </p>
+    <div class="ab-row">
+      <span class="ab-spacer"></span>
+      <button type="button" class="ab-btn" (click)="pendingDecision = null">Wait</button>
+      <button type="button" class="ab-btn ab-btn--danger" (click)="decide(p.body, true)">Sign and close</button>
+    </div>
+  </div>
+</div>
+
+<div class="ab-toast" *ngIf="toast as t" [ngClass]="'ab-toast--' + t.tone">
+  <span class="material-symbols-outlined">{{ t.tone === 'ok' ? 'check_circle' : t.tone === 'warn' ? 'warning' : 'error' }}</span>
+  {{ t.text }}
+</div>

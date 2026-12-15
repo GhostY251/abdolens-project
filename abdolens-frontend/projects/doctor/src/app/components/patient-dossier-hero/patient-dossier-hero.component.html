@@ -1,0 +1,94 @@
+<section class="ab-card ab-stack">
+  <div class="ab-row ab-row--between">
+    <div class="ab-row" style="gap:0.75rem">
+      <div class="ab-avatar">{{ initials(data.patient.fullName) }}</div>
+      <div>
+        <div class="ab-row">
+          <h1 class="ab-h1">{{ data.patient.fullName }}</h1>
+          <span class="ab-small ab-muted">{{ data.patient.ageYears }} y.o. · {{ enumLabel(data.patient.sex) }}</span>
+          <span class="ab-chip ab-mono">MRN: {{ data.patient.mrn }}</span>
+        </div>
+        <div class="ab-row ab-small ab-muted" style="margin-top:0.2rem">
+          <span>Bed: <strong>{{ data.admission.bay?.code ?? 'not assigned' }}</strong></span>
+          <span>·</span>
+          <span>Arrival: <span class="ab-mono">{{ clock(data.admission.arrivedAt) }}</span> ({{ arrivedAgo }})</span>
+          <span>·</span>
+          <span>Attending: <strong>{{ data.admission.attending?.fullName ?? 'nobody yet' }}</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="ab-row">
+      <span class="ab-chip" [ngClass]="'ab-chip--' + urgencyClass(data.admission.urgency)">
+        <span class="material-symbols-outlined">warning</span>{{ urgencyLabel(data.admission.urgency) }}
+      </span>
+      <span *ngFor="let allergy of data.patient.allergies" class="ab-chip ab-chip--danger" [title]="allergy.reaction ?? ''">
+        <span class="material-symbols-outlined">warning_amber</span>
+        Allergy: {{ allergy.substance }} — {{ enumLabel(allergy.severity) }}
+      </span>
+      <span *ngIf="data.admission.readOnly" class="ab-chip ab-chip--info">
+        <span class="material-symbols-outlined">lock</span>Closed visit (read only)
+      </span>
+    </div>
+  </div>
+
+  <div class="ab-card ab-card--flat" *ngIf="data.complaint as c">
+    <div class="ab-row ab-row--between" style="align-items:flex-start">
+      <div>
+        <span class="ab-caps">Chief complaint</span>
+        <p style="margin:0.15rem 0 0; font-weight:600">{{ c.text }}</p>
+      </div>
+      <span class="ab-mono ab-small ab-muted" *ngIf="c.onsetAt">Onset: ~{{ clock(c.onsetAt) }} ({{ c.onsetHoursAgo }} h before arrival)</span>
+    </div>
+    <hr class="ab-divider" />
+    <div class="ab-grid-2 ab-small">
+      <div>
+        <div><strong>Pain:</strong> <span class="ab-mono">{{ c.painScore ?? '—' }}/10</span>
+          <span *ngIf="c.painLocations.length"> · {{ c.painLocations.join(', ') }}</span></div>
+        <div *ngIf="c.symptoms.length" class="ab-muted"><strong>Symptoms:</strong> {{ c.symptoms.map(enumLabel).join(', ') }}</div>
+        <div *ngIf="c.redFlags.length" style="color:#a80002"><strong>Red flags:</strong> {{ c.redFlags.map(enumLabel).join(', ') }}</div>
+      </div>
+      <div>
+        <div *ngIf="c.otherFindings"><strong>Other findings:</strong> <span class="ab-muted"><em>"{{ c.otherFindings }}"</em></span></div>
+        <div *ngIf="c.suggestedLabs" class="ab-muted"><strong>Labs ordered:</strong> {{ c.suggestedLabs }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="ab-banner" *ngIf="!data.complaint">
+    <span class="material-symbols-outlined">info</span> The nurse has not saved the exam for this visit.
+  </div>
+</section>
+
+<section class="ab-vitals" *ngIf="data.vitals as v">
+  <div class="ab-vital" [ngClass]="flagClass(v.heartRate)">
+    <div class="ab-vital__label">Heart rate <span *ngIf="v.heartRate.flag" class="ab-chip ab-chip--urgent">{{ enumLabel(v.heartRate.flag) }}</span></div>
+    <div><span class="ab-vital__value">{{ show(v.heartRate) }}</span><span class="ab-vital__unit">bpm</span></div>
+  </div>
+  <div class="ab-vital" [ngClass]="flagClass(v.bloodPressure)">
+    <div class="ab-vital__label">Blood pressure <span *ngIf="v.bloodPressure.flag" class="ab-chip ab-chip--urgent">{{ enumLabel(v.bloodPressure.flag) }}</span></div>
+    <div><span class="ab-vital__value">{{ v.bloodPressure.systolic ?? '—' }}/{{ v.bloodPressure.diastolic ?? '—' }}</span><span class="ab-vital__unit">mmHg</span></div>
+    <div class="ab-vital__note" *ngIf="v.bloodPressure.map">MAP {{ v.bloodPressure.map }}</div>
+  </div>
+  <div class="ab-vital" [ngClass]="flagClass(v.temperature)">
+    <div class="ab-vital__label">Temperature <span *ngIf="v.temperature.flag" class="ab-chip ab-chip--urgent">{{ enumLabel(v.temperature.flag) }}</span></div>
+    <div><span class="ab-vital__value">{{ show(v.temperature) }}</span><span class="ab-vital__unit">°C</span></div>
+  </div>
+  <div class="ab-vital" [ngClass]="flagClass(v.spo2)">
+    <div class="ab-vital__label">SpO2 <span *ngIf="v.spo2.flag" class="ab-chip ab-chip--urgent">{{ enumLabel(v.spo2.flag) }}</span></div>
+    <div><span class="ab-vital__value">{{ show(v.spo2) }}</span><span class="ab-vital__unit">%</span></div>
+    <div class="ab-vital__note" *ngIf="v.spo2.oxygen">{{ v.spo2.oxygen }}</div>
+  </div>
+  <div class="ab-vital" [ngClass]="flagClass(v.respiratoryRate)">
+    <div class="ab-vital__label">Respiratory <span *ngIf="v.respiratoryRate.flag" class="ab-chip ab-chip--urgent">{{ enumLabel(v.respiratoryRate.flag) }}</span></div>
+    <div><span class="ab-vital__value">{{ show(v.respiratoryRate) }}</span><span class="ab-vital__unit">/min</span></div>
+  </div>
+</section>
+
+<div class="ab-card ab-card--flat ab-row ab-small" *ngIf="data.body && (height || weight || data.body.bmi)">
+  <span><strong>Height:</strong> <span class="ab-mono">{{ height ?? '—' }}</span></span>
+  <span class="ab-muted">·</span>
+  <span><strong>Weight:</strong> <span class="ab-mono">{{ weight ?? '—' }}</span></span>
+  <span class="ab-muted">·</span>
+  <span><strong>BMI:</strong> <span class="ab-mono">{{ data.body.bmi ?? '—' }} kg/m²</span> <span class="ab-muted" *ngIf="data.body.bmiCategory">({{ data.body.bmiCategory }})</span></span>
+  <span class="ab-spacer"></span>
+  <span class="ab-muted" *ngIf="data.vitals">Saved {{ clock(data.vitals.savedAt) }} by {{ data.vitals.savedBy.fullName }} (v{{ data.vitals.version }})</span>
+</div>

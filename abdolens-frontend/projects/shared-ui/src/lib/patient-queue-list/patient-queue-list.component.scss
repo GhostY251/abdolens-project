@@ -1,0 +1,63 @@
+@use '../styles/tokens' as t;
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-sm;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+  }
+
+  &__count {
+    font-family: t.$font-mono;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: t.$radius-full;
+    background: t.$surface-container-high;
+    color: t.$secondary;
+  }
+
+  &__filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: t.$surface-container-low;
+    padding: 4px;
+    border-radius: t.$radius-lg;
+
+    button {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: t.$radius-default;
+      font-family: t.$font-body;
+      font-size: 11px;
+      font-weight: 600;
+      color: t.$secondary;
+      cursor: pointer;
+
+      &.active {
+        background: t.$surface-container-lowest;
+        color: t.$primary;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

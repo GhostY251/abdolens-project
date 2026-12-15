@@ -1,0 +1,24 @@
+<div
+  class="queue-card"
+  [ngClass]="'queue-card--' + patient.acuity"
+  [class.queue-card--active]="active"
+  (click)="select.emit(patient)"
+>
+  <div class="queue-card__top">
+    <shui-status-badge [level]="patient.acuity"></shui-status-badge>
+    <span class="queue-card__elapsed">
+      <span class="material-symbols-outlined">timer</span>{{ patient.elapsed }}
+    </span>
+  </div>
+
+  <div class="queue-card__name-row">
+    <h3>{{ patient.name }}, {{ patient.age }} {{ patient.sex }}</h3>
+    <span class="queue-card__bay">{{ patient.bay }}</span>
+  </div>
+
+  <p class="queue-card__complaint">{{ patient.complaint }}</p>
+
+  <div class="queue-card__footer" *ngIf="patient.statusLabel">
+    <span>{{ patient.statusLabel }}</span>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<section class="ab-card">
+  <div class="ab-card__head">
+    <h3 class="ab-card__title"><span class="material-symbols-outlined">biotech</span>Lab results</h3>
+    <span class="ab-chip ab-mono">{{ statusText }}<span *ngIf="data.labs.testCount"> · {{ data.labs.abnormalCount }}/{{ data.labs.testCount }} abnormal</span></span>
+  </div>
+  <div class="ab-banner ab-banner--danger ab-small" *ngIf="data.alerts.lab as alert" style="margin-bottom:0.6rem">
+    <span class="material-symbols-outlined">crisis_alert</span>
+    <span><strong>{{ alert.title }}</strong><br />{{ alert.findings.length ? alert.findings[0].title : alert.message }}</span>
+  </div>
+  <div class="ab-stack" style="gap:0.2rem">
+    <ng-container *ngFor="let r of data.labs.results">
+      <div class="ab-lab-row" [ngClass]="rowClass(r)">
+        <div>
+          <strong>{{ r.label }}</strong>
+          <div class="ab-mono ab-muted" style="font-size:10px" *ngIf="r.count > 1">{{ r.first }} → {{ r.current }} {{ r.unit }}</div>
+        </div>
+        <div class="ab-row" style="gap:0.35rem">
+          <span class="ab-mono" style="font-weight:700">{{ r.current }} {{ r.unit }}</span>
+          <span class="ab-chip" [class.ab-chip--critical]="r.flag.startsWith('CRITICAL')" [class.ab-chip--urgent]="r.flag !== 'NORMAL' && !r.flag.startsWith('CRITICAL')" [class.ab-chip--ok]="r.flag === 'NORMAL'">{{ flagText(r) }}</span>
+        </div>
+      </div>
+      <div class="ab-lab-row__ref"><span>Ref: {{ range(r) }}</span><span>{{ clock(r.lastEnteredAt) }}</span></div>
+    </ng-container>
+    <div class="ab-small ab-muted" *ngIf="!data.labs.results.length">No lab result yet.</div>
+  </div>
+</section>

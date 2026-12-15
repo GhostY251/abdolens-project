@@ -1,0 +1,95 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.tc {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: t.$space-sm;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+
+    .material-symbols-outlined { color: t.$secondary; font-size: 18px; }
+
+    h2 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+  }
+
+  &__readonly {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-caps;
+    text-transform: uppercase;
+    color: t.$secondary;
+  }
+
+  &__complaint {
+    padding: 12px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    margin-bottom: t.$space-sm;
+
+    &-label {
+      display: block;
+      margin-bottom: 2px;
+      font-family: t.$font-body;
+      font-size: t.$fs-label-caps;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: t.$secondary;
+    }
+
+    p {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-body-md;
+      font-weight: 500;
+      color: t.$on-surface;
+    }
+  }
+
+  &__exam {
+    margin-top: t.$space-sm;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+
+    &-label {
+      font-family: t.$font-body;
+      font-size: t.$fs-label-caps;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: t.$secondary;
+    }
+
+    &-list {
+      margin: 0;
+      padding-left: 18px;
+      list-style: disc;
+      color: t.$on-surface;
+      font-weight: 500;
+
+      li { margin-bottom: 2px; }
+    }
+  }
+}
+
+// ---- added for the real API: pain line + red-flag chips under the complaint
+.tc__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tc__chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: t.$radius-default;
+  background: t.$surface-container; color: t.$on-surface-variant; font: 600 11px t.$font-body;
+  .material-symbols-outlined { font-size: 14px; }
+  &--red { background: t.$error-container; color: t.$on-error-container; }
+}
+.tc__no-order { margin: 4px 0 0; font-size: 13px; color: t.$secondary; font-style: italic; }

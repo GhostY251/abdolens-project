@@ -1,0 +1,108 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.ahc {
+  background: t.$surface-container-lowest;
+  border-radius: 14px;
+  padding: t.$space-lg;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-sm;
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    h3 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 700;
+      color: t.$on-surface;
+    }
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: t.$radius-full;
+    background: t.$primary;
+  }
+
+  &__sub {
+    display: block;
+    margin-top: 2px;
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$secondary;
+  }
+
+  &__icon {
+    color: t.$primary;
+    font-size: 20px;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__item {
+    padding: 10px;
+    border-radius: t.$radius-xl;
+    background: rgba(t.$surface-container-low, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &--warning {
+      background: rgba(t.$error-container, 0.3);
+
+      .ahc__item-title { color: t.$on-error-container; }
+      .ahc__item-tag { color: t.$error; }
+      p { color: t.$on-error-container; }
+    }
+
+    p {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: 12px;
+      color: t.$on-surface-variant;
+      line-height: 1.4;
+    }
+  }
+
+  &__item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__item-title {
+    font-family: t.$font-body;
+    font-size: 12px;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__item-tag {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    border-radius: t.$radius-default;
+    background: t.$surface-container-lowest;
+    color: t.$primary;
+    font-family: t.$font-mono;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}

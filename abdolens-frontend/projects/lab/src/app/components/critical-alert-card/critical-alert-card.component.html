@@ -1,0 +1,88 @@
+<div class="ca" [class.ca--standard]="acuity === 'standard'" [class.ca--urgent]="acuity === 'urgent'" [class.ca--critical]="acuity === 'critical'">
+  <div class="ca__header">
+    <div class="ca__title-row">
+      <span class="material-symbols-outlined">{{ acuity === 'standard' ? 'check_circle' : (acuity === 'urgent' ? 'priority_high' : 'warning') }}</span>
+      <div>
+        <h3>{{ resolvedTitle }}</h3>
+        <p>{{ resolvedSubtitle }}</p>
+      </div>
+    </div>
+    <div class="ca__header-right">
+      <span class="ca__stat">{{ statLabel }}</span>
+      <button type="button" class="ca__dismiss" (click)="dismiss.emit()" title="Close this card (nothing is saved)">Cancel</button>
+    </div>
+  </div>
+
+  <div class="ca__triggers" *ngIf="mode !== 'clear' && triggers.length">
+    <div class="ca__trigger" *ngFor="let t of triggers">
+      <span class="material-symbols-outlined">{{ t.icon }}</span>
+      <div>
+        <strong>{{ t.boldText }}</strong>
+        <span> {{ t.text }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ca__triggers" *ngIf="mode === 'clear'">
+    <div class="ca__trigger ca__trigger--info">
+      <span class="material-symbols-outlined">info</span>
+      <div>
+        <strong *ngIf="!abnormalCount">All values entered are within the normal range.</strong>
+        <strong *ngIf="abnormalCount">{{ abnormalCount }} value{{ abnormalCount > 1 ? 's are' : ' is' }} outside the normal range, but below the alarm limits.</strong>
+        <span> Submit the results, or route the patient to radiology.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ca__forwarded" *ngIf="forwarded">
+    <span class="material-symbols-outlined">send</span> Already sent to radiology and the attending doctor.
+  </div>
+
+  <!-- CRITICAL / URGENT findings -->
+  <div class="ca__actions" *ngIf="mode === 'findings'">
+    <button type="button" class="ca__btn-secondary" *ngIf="canComplete" [disabled]="busy" (click)="verifyAll.emit()">
+      <span class="material-symbols-outlined">verified</span>
+      Verify &amp; Submit All Lab Values
+    </button>
+    <button type="button" class="ca__btn-primary" *ngIf="canForward" [disabled]="busy" (click)="forwardAlert.emit()">
+      <span class="material-symbols-outlined">bolt</span>
+      {{ acuity === 'critical' ? 'Forward Urgent Alert to Radiology & Attending' : 'Forward Alert to Radiology & Attending' }}
+    </button>
+  </div>
+
+  <!-- Urgent/critical patient, normal labs: the lab decides -->
+  <div class="ca__actions" *ngIf="mode === 'decision'">
+    <button type="button" class="ca__btn-secondary" *ngIf="canDowngrade" [disabled]="busy" (click)="downgrade.emit()">
+      <span class="material-symbols-outlined">south</span>
+      Downgrade to Standard
+    </button>
+    <button type="button" class="ca__btn-secondary" *ngIf="canComplete" [disabled]="busy" (click)="verifyAll.emit()">
+      <span class="material-symbols-outlined">verified</span>
+      Verify &amp; Submit All Lab Values
+    </button>
+    <button type="button" class="ca__btn-primary" *ngIf="canForward" [disabled]="busy" (click)="forwardAlert.emit()">
+      <span class="material-symbols-outlined">bolt</span>
+      Forward to Radiology &amp; Attending
+    </button>
+  </div>
+
+  <!-- Urgent/critical patient, no value yet -->
+  <div class="ca__actions" *ngIf="mode === 'awaiting'">
+    <button type="button" class="ca__btn-primary" *ngIf="canForward" [disabled]="busy" (click)="forwardAlert.emit()">
+      <span class="material-symbols-outlined">bolt</span>
+      Forward Urgent Alert to Radiology &amp; Attending
+    </button>
+  </div>
+
+  <!-- STANDARD, nothing abnormal (green card) -->
+  <div class="ca__actions" *ngIf="mode === 'clear'">
+    <button type="button" class="ca__btn-secondary" *ngIf="canComplete" [disabled]="busy" (click)="verifyAll.emit()">
+      <span class="material-symbols-outlined">verified</span>
+      Submit Results
+    </button>
+    <button type="button" class="ca__btn-primary ca__btn-primary--green" *ngIf="canForward" [disabled]="busy" (click)="forwardAlert.emit()">
+      <span class="material-symbols-outlined">radiology</span>
+      Forward to Queue in Radiology
+    </button>
+  </div>
+</div>

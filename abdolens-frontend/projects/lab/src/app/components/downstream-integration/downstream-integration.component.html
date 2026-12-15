@@ -1,0 +1,55 @@
+<div class="di__section-title">
+  <span class="material-symbols-outlined">hub</span>
+  <h2>Downstream Case Integration</h2>
+  <span class="di__pulse"></span>
+</div>
+
+<shui-card>
+  <div class="di__card-header">
+    <div class="di__card-title">
+      <span class="material-symbols-outlined">radiology</span>
+      <span>Radiology Workflow</span>
+    </div>
+    <span class="di__tag" [class.di__tag--active]="radiologyStatus !== 'Not requested'">{{ radiologyStatus }}</span>
+  </div>
+  <p class="di__text" *ngIf="forwardNote || forwardedBy">
+    Forwarded<span *ngIf="forwardedBy"> by <strong>{{ forwardedBy }}</strong></span>.
+    <span *ngIf="forwardNote">Radiologist reads: <em>"{{ forwardNote }}"</em></span>
+  </p>
+  <p class="di__text" *ngIf="!forwardNote && !forwardedBy">
+    Not sent to radiology. Use the alert card to forward the patient (with a note for the radiologist) if imaging is needed.
+  </p>
+</shui-card>
+
+<shui-card>
+  <shui-event-timeline title="Lab Event Timeline" [events]="labEvents"></shui-event-timeline>
+</shui-card>
+
+<shui-card>
+  <div class="di__card-header">
+    <div class="di__card-title">
+      <span class="material-symbols-outlined">precision_manufacturing</span>
+      <span>Results Summary</span>
+    </div>
+    <span class="di__qa" *ngIf="summary.critical === 0">No critical value</span>
+    <span class="di__tag" *ngIf="summary.critical > 0">{{ summary.critical }} critical</span>
+  </div>
+  <div class="di__telemetry">
+    <div class="di__telemetry-row">
+      <span>Tests entered</span>
+      <span>{{ summary.entered }} / 26</span>
+    </div>
+    <div class="di__telemetry-row">
+      <span>Outside normal range</span>
+      <span [class.di__telemetry-ok]="summary.abnormal === 0">{{ summary.abnormal }}</span>
+    </div>
+    <div class="di__telemetry-row">
+      <span>Critical values</span>
+      <span [class.di__telemetry-ok]="summary.critical === 0">{{ summary.critical }}</span>
+    </div>
+    <div class="di__telemetry-row" *ngIf="summary.lastEntry">
+      <span>Last entry</span>
+      <span>{{ summary.lastEntry }}</span>
+    </div>
+  </div>
+</shui-card>

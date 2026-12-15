@@ -1,0 +1,94 @@
+<section class="rq-filter">
+  <div class="rq-filter__head">
+    <div class="rq-filter__title">
+      <span class="material-symbols-outlined">format_list_bulleted</span>
+      <h2>Radiology Queue</h2>
+    </div>
+    <span class="rq-filter__total">{{ total }} Total</span>
+  </div>
+
+  <div class="rq-filter__search">
+    <span class="material-symbols-outlined">search</span>
+    <input type="text" placeholder="Search patient, MRN, bay..." [(ngModel)]="search" />
+  </div>
+
+  <div class="rq-filter__tabs">
+    <button type="button" [class.is-active]="filter === 'all'" (click)="setFilter('all')">All ({{ total }})</button>
+    <button type="button" class="rq-filter__tab-urgent" [class.is-active]="filter === 'urgent'" (click)="setFilter('urgent')">Urgent ({{ urgentCount }})</button>
+    <button type="button" [class.is-active]="filter === 'standard'" (click)="setFilter('standard')">Std ({{ standardCount }})</button>
+  </div>
+</section>
+
+<div class="rq-section" *ngIf="filteredUrgent.length">
+  <div class="rq-section__head">
+    <div class="rq-section__label rq-section__label--hot">
+      <span class="rq-ping"></span>
+      <span>STAT — Critical / Urgent ({{ filteredUrgent.length }})</span>
+    </div>
+    <span class="rq-section__hint rq-section__hint--hot">High Priority</span>
+  </div>
+
+  <div
+    class="rq-urgent"
+    *ngFor="let i of filteredUrgent"
+    [class.rq-urgent--active]="i.id === activeId"
+    (click)="pick(i)"
+  >
+    <span class="rq-urgent__bar" *ngIf="i.id === activeId"></span>
+    <div class="rq-urgent__top" [class.rq-urgent__top--pad]="i.id === activeId">
+      <div>
+        <span class="rq-urgent__name">{{ i.patient }}</span>
+        <p class="rq-urgent__meta">{{ i.bay }} · <span class="rq-hot">{{ i.elapsed }}</span></p>
+      </div>
+      <span class="rq-acuity" [ngClass]="acuityClass(i)">{{ i.acuity | titlecase }}</span>
+    </div>
+
+    <div class="rq-urgent__trigger" [class.rq-urgent__trigger--soft]="i.id === activeId" [class.rq-urgent__trigger--pad]="i.id === activeId" *ngIf="i.trigger">
+      <p><span class="rq-hot">{{ i.trigger.highlight }}</span> {{ i.trigger.text }}</p>
+    </div>
+
+    <div class="rq-urgent__study" [class.rq-urgent__study--pad]="i.id === activeId">
+      <div class="rq-urgent__study-name" [class.rq-urgent__study-name--primary]="i.id === activeId">
+        <span class="material-symbols-outlined">{{ i.studyIcon || 'radiology' }}</span>
+        <span>{{ i.study }}</span>
+      </div>
+      <span class="rq-pill" [ngClass]="'rq-pill--' + i.statusTone">{{ i.status }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="rq-empty" *ngIf="!filteredUrgent.length && !filteredRoutine.length">
+  <span class="material-symbols-outlined">inbox</span>
+  <p>No patient waiting for radiology.</p>
+</div>
+
+<div class="rq-section" *ngIf="filteredRoutine.length">
+  <div class="rq-section__head">
+    <span class="rq-section__label">Routine Worklist ({{ filteredRoutine.length }} Studies)</span>
+    <span class="rq-section__hint">FIFO Order</span>
+  </div>
+
+  <div
+    class="rq-routine"
+    *ngFor="let i of filteredRoutine"
+    [class.rq-routine--active]="i.id === activeId"
+    [class.rq-routine--dim]="i.statusTone === 'signed'"
+    (click)="pick(i)"
+  >
+    <div class="rq-routine__top">
+      <div>
+        <span class="rq-routine__name">{{ i.patient }}</span>
+        <p class="rq-urgent__meta">{{ i.bay }} · {{ i.elapsed }}</p>
+      </div>
+      <span class="rq-acuity rq-acuity--standard">Standard</span>
+    </div>
+    <p class="rq-routine__summary">{{ i.summary }}</p>
+    <div class="rq-routine__foot">
+      <span class="rq-routine__acc">{{ i.accession }}</span>
+      <span class="rq-signed" *ngIf="i.statusTone === 'signed'">
+        <span class="material-symbols-outlined">check_circle</span> Signed
+      </span>
+      <span class="rq-pill rq-pill--neutral" *ngIf="i.statusTone !== 'signed'">{{ i.status }}</span>
+    </div>
+  </div>
+</div>

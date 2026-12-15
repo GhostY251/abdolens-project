@@ -1,0 +1,85 @@
+<button type="button" class="pic-return">
+  <span class="pic-return__left">
+    <span class="material-symbols-outlined">medical_services</span>
+    <span class="pic-return__label">Current Case: Bay 04</span>
+  </span>
+  <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+
+<section class="pic">
+  <div class="pic__header">
+    <div class="pic__avatar">{{ initials }}</div>
+    <div class="pic__name-block">
+      <div class="pic__name-row">
+        <h1>{{ shortName }}</h1>
+        <span class="pic__full-name">({{ fullName }})</span>
+      </div>
+      <span class="pic__demo">{{ demographics }}</span>
+      <div class="pic__id-row">
+        <span class="pic__mrn">{{ mrn }}</span>
+        <span class="pic__blood">{{ bloodType }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pic__divider"></div>
+
+  <div class="pic__details">
+    <div class="pic__detail-row" *ngFor="let d of details">
+      <span class="pic__detail-label">{{ d.label }}</span>
+      <span class="pic__detail-value" [attr.title]="d.title || null">{{ d.value }}</span>
+    </div>
+    <div class="pic__detail-row">
+      <span class="pic__detail-label">Coverage</span>
+      <span class="pic__coverage">
+        <span class="material-symbols-outlined">verified</span>
+        <span>{{ coverage }}</span>
+      </span>
+    </div>
+    <div class="pic__detail-row">
+      <span class="pic__detail-label">Next of Kin</span>
+      <span class="pic__detail-value">{{ nextOfKin }}</span>
+    </div>
+    <div class="pic__detail-row">
+      <span class="pic__detail-label">Emergency Tel</span>
+      <span class="pic__detail-value pic__detail-value--mono">{{ emergencyTel }}</span>
+    </div>
+  </div>
+
+  <div class="pic__divider"></div>
+
+  <div class="pic__safety">
+    <span class="pic__safety-title">Critical Safety Alerts</span>
+
+    <div class="pic__allergy">
+      <span class="material-symbols-outlined">warning</span>
+      <div class="pic__allergy-text">
+        <div class="pic__allergy-row">
+          <span class="pic__allergy-name">{{ allergy.name }}</span>
+          <span class="pic__allergy-severity">{{ allergy.severity }}</span>
+        </div>
+        <span class="pic__allergy-note">{{ allergy.note }}</span>
+      </div>
+    </div>
+
+    <div class="pic__chronics">
+      <span class="pic__chronic" *ngFor="let c of chronicConditions">
+        <span class="pic__chronic-dot"></span>
+        {{ c }}
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="pic-code">
+  <div class="pic-code__left">
+    <div class="pic-code__icon">
+      <span class="material-symbols-outlined">assignment_turned_in</span>
+    </div>
+    <div class="pic-code__text">
+      <span class="pic-code__label">Code Status &amp; Directives</span>
+      <span class="pic-code__value">{{ codeStatus }}</span>
+    </div>
+  </div>
+  <span class="pic-code__date">{{ codeStatusDate }}</span>
+</section>

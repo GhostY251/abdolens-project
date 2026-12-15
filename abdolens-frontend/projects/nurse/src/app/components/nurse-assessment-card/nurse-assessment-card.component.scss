@@ -1,0 +1,126 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+:host { display: block; }
+
+.na {
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: t.$space-md;
+  }
+
+  &__title {
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 700;
+    color: t.$on-surface;
+  }
+
+  &__sub {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-sm;
+    color: t.$secondary;
+  }
+
+  &__levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: t.$space-md;
+  }
+
+  &__level {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    border: none;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    color: t.$secondary;
+    font-family: t.$font-body;
+    font-size: t.$fs-label-md;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &:hover {
+      background: t.$surface-container;
+      color: t.$on-surface;
+    }
+
+    &--active {
+      background: t.$surface-container-lowest;
+      color: t.$on-surface;
+      font-weight: 600;
+      box-shadow: 0 0 0 1.5px t.$primary-container;
+    }
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    &--standard { background: t.$primary-container; }
+    &--urgent   { background: #f59e0b; }
+    &--critical { background: t.$tertiary-container; }
+  }
+
+  &__note-label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: t.$font-body;
+    font-size: t.$fs-label-sm;
+    color: t.$secondary;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: none;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$on-surface;
+    resize: none;
+    min-height: 56px;
+
+    &:focus {
+      outline: none;
+      background: t.$surface-container-lowest;
+      box-shadow: 0 0 0 2px rgba(t.$primary-container, 0.2);
+    }
+
+    &::placeholder { color: t.$secondary; }
+  }
+}
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: none;                          // ← critical
+  border-radius: t.$radius-lg;
+  background: t.$surface-container-low;
+  font-family: t.$font-body;
+  font-size: t.$fs-body-sm;
+  color: t.$on-surface;
+  resize: none;
+  min-height: 56px;
+
+  &:focus {
+    outline: none;
+    background: t.$surface-container-lowest;
+    box-shadow: 0 0 0 2px rgba(t.$primary-container, 0.2);
+  }
+
+  &::placeholder {
+    color: t.$secondary;
+  }
+}

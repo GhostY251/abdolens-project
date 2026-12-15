@@ -1,0 +1,96 @@
+<!-- ========== INTAKE BANNER ========== -->
+<section class="intake-banner">
+  <div class="intake-banner__left">
+    <div class="intake-banner__title">
+      <span class="material-symbols-outlined">local_hospital</span>
+      <span class="intake-banner__main">Emergency Intake</span>
+      <span class="intake-banner__sep">/</span>
+      <span class="intake-banner__sub">Triage Station</span>
+    </div>
+    <div class="intake-banner__status">
+      <span class="intake-banner__dot"></span>
+      <span>{{ saved ? 'Saved · MRN ' + saved.patient.mrn : 'Intake in progress' }}</span>
+    </div>
+  </div>
+
+  <div class="intake-banner__right">
+    <div class="intake-banner__alloc" title="The lab assigns the bay when the patient arrives there">
+      <span class="material-symbols-outlined">single_bed</span>
+      <span class="intake-banner__alloc-label">Allocation:</span>
+      <div class="intake-banner__bay intake-banner__bay--empty">
+        <span>Assigned by Lab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+<div class="triage-toast" *ngIf="showToast && saved">
+  <div class="triage-toast__bar"></div>
+  <div class="triage-toast__icon">
+    <span class="material-symbols-outlined">check_circle</span>
+  </div>
+  <div class="triage-toast__body">
+    <div class="triage-toast__title-row">
+      <span class="triage-toast__title">Patient Triage Completed</span>
+      <span class="triage-toast__bay" [ngClass]="'triage-toast__bay--' + saved.urgency.toLowerCase()">{{ levelLabel[saved.urgency] }}</span>
+    </div>
+    <p class="triage-toast__text">
+      {{ saved.patient.fullName }} (MRN {{ saved.patient.mrn }}) is in the lab queue. The doctor sees the patient and the AI has started.
+    </p>
+    <div class="triage-toast__meta">
+      <span class="material-symbols-outlined">schedule</span>
+      <span>Saved at {{ savedAt }} · Saving again adds a corrected version</span>
+    </div>
+  </div>
+  <button type="button" class="triage-toast__close" (click)="closeToast()" aria-label="Close">
+    <span class="material-symbols-outlined">close</span>
+  </button>
+</div>
+
+<main class="triage">
+  <div class="triage__grid">
+    <div class="triage__col-left">
+      <app-patient-identification-card></app-patient-identification-card>
+      <app-chief-complaint-card></app-chief-complaint-card>
+      <app-pain-scale-card></app-pain-scale-card>
+      <app-red-flags-card></app-red-flags-card>
+    </div>
+
+    <div class="triage__col-right">
+      <app-objective-vitals-card></app-objective-vitals-card>
+      <app-risk-preview-card [level]="finalLevel" [triggers]="rules.triggers" [raisedByNurse]="raisedByNurse"></app-risk-preview-card>
+      <app-nurse-assessment-card></app-nurse-assessment-card>
+      <app-routing-action-bar
+        [busy]="busy"
+        [error]="error"
+        [savedMrn]="saved?.patient?.mrn ?? null"
+        (route)="onRoutePatient()"
+        (printWristband)="onPrintWristband()"
+        (clearForm)="onClearForm()"></app-routing-action-bar>
+    </div>
+  </div>
+</main>
+
+<!-- Possible existing patient -->
+<div class="triage-modal" *ngIf="match as m">
+  <div class="triage-modal__box" role="dialog" aria-modal="true">
+    <div class="triage-modal__head">
+      <span class="material-symbols-outlined">person_search</span>
+      <span>Possible existing patient found</span>
+    </div>
+    <p class="triage-modal__text">A patient with the same name and date of birth is already registered:</p>
+    <dl class="triage-modal__kv">
+      <dt>Name</dt><dd>{{ m.fullName }}</dd>
+      <dt>MRN</dt><dd class="triage-modal__mono">{{ m.mrn }}</dd>
+      <dt>Date of birth</dt><dd class="triage-modal__mono">{{ m.dateOfBirth | date: 'dd MMM yyyy' : 'UTC' }}</dd>
+    </dl>
+    <p class="triage-modal__text">Is this the same person? If yes, the visit is added to the patient's file.</p>
+    <div class="triage-modal__actions">
+      <button type="button" class="triage-modal__btn" (click)="notSamePerson()">No, another person</button>
+      <button type="button" class="triage-modal__btn triage-modal__btn--primary" [disabled]="busy" (click)="onRoutePatient(m.id)">Yes, same patient — save</button>
+    </div>
+  </div>
+</div>
+
+<shui-demo-footer></shui-demo-footer>

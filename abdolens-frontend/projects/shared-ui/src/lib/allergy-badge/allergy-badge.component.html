@@ -1,0 +1,5 @@
+<div class="allergy-badge" [class.allergy-badge--compact]="compact">
+  <span class="material-symbols-outlined">warning</span>
+  <span class="allergy-badge__substance">{{ allergy.substance }}</span>
+  <span class="allergy-badge__severity" *ngIf="!compact">{{ allergy.severity | uppercase }}</span>
+</div>

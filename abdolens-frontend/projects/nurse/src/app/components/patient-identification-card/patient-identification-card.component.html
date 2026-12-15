@@ -1,0 +1,158 @@
+<shui-card icon="badge" title="Patient Identification">
+  <!-- 1. Allergies strip in the header next to the title -->
+  <div class="pid__header">
+    <div class="pid__allergies">
+  <span class="pid__allergies-label">ALLERGIES:</span>
+
+  <span
+    *ngFor="let a of allergies; let i = index"
+    class="pid__allergy-chip"
+    [class.pid__allergy-chip--mild]="a.severity === 'mild'"
+    [class.pid__allergy-chip--moderate]="a.severity === 'moderate'"
+    [class.pid__allergy-chip--severe]="a.severity === 'severe'"
+  >
+    {{ a.substance }} {{ a.severity | uppercase }}
+    <button type="button" class="pid__allergy-remove" (click)="removeAllergy(i)" aria-label="Remove">×</button>
+  </span>
+
+  <!-- Inline form -->
+  <div class="pid__allergy-form" *ngIf="showAllergyForm">
+    <input
+      type="text"
+      [(ngModel)]="newAllergyName"
+      placeholder="Allergy name"
+      class="pid__allergy-input"
+    />
+    <select [(ngModel)]="newAllergySeverity" class="pid__allergy-select">
+      <option *ngFor="let s of severityOptions" [value]="s">{{ s | titlecase }}</option>
+    </select>
+    <button type="button" class="pid__allergy-confirm" (click)="addAllergy()">Add</button>
+    <button type="button" class="pid__allergy-cancel" (click)="cancelAllergyForm()">×</button>
+  </div>
+
+  <button
+    type="button"
+    class="pid__allergy-add"
+    *ngIf="!showAllergyForm"
+    (click)="openAllergyForm()"
+  >
+    + ADD ALLERGY
+  </button>
+</div>
+  </div>
+
+  <!-- 2. MRN placeholder bar -->
+    <!-- 2. MRN / QR scanner bar -->
+  <div class="pid__scanner">
+    <span class="material-symbols-outlined pid__scanner-icon">barcode_scanner</span>
+
+    <input
+      class="pid__mrn-placeholder"
+      placeholder="MRN assigned on save"
+      [value]="mrn ? 'MRN ' + mrn : ''"
+      disabled
+    />
+
+    <!-- Clickable QR status on the right -->
+    <button
+      type="button"
+      class="pid__scanner-status"
+      (click)="openQrScanner()"
+      [class.pid__scanner-status--active]="isScanning"
+      title="Scan wristband QR code"
+    >
+      <span class="material-symbols-outlined">qr_code_scanner</span>
+      <span>{{ isScanning ? 'Scanning…' : 'Scan Wristband' }}</span>
+    </button>
+  </div>
+
+  <!-- QR Camera Modal -->
+  <div class="pid__qr-modal" *ngIf="showQrModal" (click)="closeQrScanner()">
+    <div class="pid__qr-dialog" (click)="$event.stopPropagation()">
+      <div class="pid__qr-header">
+        <span class="material-symbols-outlined">qr_code_scanner</span>
+        <span>Scan Patient Wristband</span>
+        <button type="button" class="pid__qr-close" (click)="closeQrScanner()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="pid__qr-video-wrap">
+        <video #qrVideo autoplay playsinline muted></video>
+        <div class="pid__qr-frame"></div>
+      </div>
+
+      <p class="pid__qr-hint">{{ cameraError || 'Point the camera at the wristband QR code' }}</p>
+
+      <button type="button" class="pid__qr-cancel" (click)="closeQrScanner()">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <div class="pid__grid">
+    <div class="pid__field">
+      <span class="pid__label">Full Legal Name</span>
+      <div class="pid__value-row">
+        <input type="text" [(ngModel)]="fullName" class="pid__input-inline" placeholder="Name *" />
+      </div>
+    </div>
+
+    <div class="pid__field">
+      <span class="pid__label">Age / Gender / DOB *</span>
+
+      <div class="pid__value-row">
+        <input
+          type="number"
+          [ngModel]="age"
+          class="pid__input-inline pid__input-age"
+          placeholder="—"
+          readonly
+          title="Worked out from the date of birth"
+        />
+        <span class="pid__yo">y.o.</span>
+
+        <!-- Gender toggle -->
+        <div class="pid__sex-toggle">
+          <button type="button" [class.active]="sex === 'M'" (click)="setSex('M')">M</button>
+          <button type="button" [class.active]="sex === 'F'" (click)="setSex('F')">F</button>
+        </div>
+      </div>
+
+      <!-- Native date picker – styled to match the design -->
+      <input
+        type="date"
+        [ngModel]="dob"
+        (ngModelChange)="onDobChange($event)"
+        class="pid__input-dob"
+      />
+
+      <!-- 3. New National ID field inside the middle column -->
+      <div class="pid__field">
+        <span class="pid__label">National ID (optional)</span>
+        <input type="text" [(ngModel)]="nationalId" placeholder="e.g. 123-45-6789" class="pid__input-inline" />
+      </div>
+    </div>
+
+    <div class="pid__field">
+      <span class="pid__label">Arrival Mode &amp; Stamp</span>
+      <div class="pid__value-row">
+        <span class="material-symbols-outlined">{{ arrivalMode === 'EMS' ? 'ambulance' : 'directions_walk' }}</span>
+        <span class="pid__mode">{{ arrivalMode }}</span>
+        <input type="text" [value]="arrivalTime" class="pid__input-time" readonly title="The exact arrival time is stamped on save" />
+      </div>
+      <div class="pid__mode-toggle">
+        <button
+          type="button"
+          [class.active]="arrivalMode === 'Ambulatory'"
+          (click)="setArrivalMode('Ambulatory')"
+        >Ambulatory</button>
+        <button
+          type="button"
+          [class.active]="arrivalMode === 'EMS'"
+          (click)="setArrivalMode('EMS')"
+        >EMS</button>
+      </div>
+    </div>
+  </div>
+</shui-card>

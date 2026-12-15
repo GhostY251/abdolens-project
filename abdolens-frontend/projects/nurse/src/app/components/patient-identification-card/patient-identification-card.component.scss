@@ -1,0 +1,497 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.pid {
+  &__header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: t.$space-md;
+  }
+
+    // ===== Scanner bar =====
+  &__scanner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: t.$space-md;
+
+    &-icon {
+      position: absolute;
+      left: 14px;
+      color: t.$secondary;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    input {
+      width: 100%;
+      height: 44px;
+      padding: 0 160px 0 44px;   // enough room for the right button
+      border: none;
+      border-radius: t.$radius-lg;
+      background: t.$surface-container-low;
+      font-family: t.$font-mono;
+      font-size: t.$fs-mono-value;
+      font-weight: 600;
+      color: t.$on-surface;
+
+      &:focus {
+        outline: none;
+        background: t.$surface-container-lowest;
+        box-shadow: 0 0 0 2px rgba(t.$primary-container, 0.2);
+      }
+    }
+
+    &-status {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border: none;
+      border-radius: t.$radius-full;
+      background: t.$surface-container;
+      font-family: t.$font-body;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: t.$secondary;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+
+      .material-symbols-outlined {
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      &:hover {
+        background: t.$surface-container-high;
+        color: t.$primary-container;
+      }
+
+      &--active {
+        background: rgba(t.$primary-container, 0.12);
+        color: t.$primary-container;
+      }
+    }
+  }
+
+  // ===== QR Camera Modal =====
+  &__qr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 28, 45, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  &__qr-dialog {
+    width: 100%;
+    max-width: 420px;
+    background: t.$surface-container-lowest;
+    border-radius: t.$radius-xl;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  &__qr-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: t.$surface-container-low;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-md;
+    font-weight: 600;
+    color: t.$on-surface;
+
+    .material-symbols-outlined {
+      font-size: 22px;
+      color: t.$primary-container;
+    }
+  }
+
+  &__qr-close {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: t.$secondary;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: t.$radius-default;
+    display: flex;
+
+    &:hover { background: t.$surface-container; color: t.$on-surface; }
+  }
+
+  &__qr-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #000;
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__qr-frame {
+    position: absolute;
+    inset: 18%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  &__qr-hint {
+    text-align: center;
+    padding: 12px 16px 4px;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$secondary;
+    margin: 0;
+  }
+
+  &__qr-cancel {
+    display: block;
+    width: calc(100% - 32px);
+    margin: 12px 16px 16px;
+    height: 40px;
+    border: none;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container;
+    color: t.$on-surface;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover { background: t.$surface-container-high; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: t.$space-sm;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    background: t.$surface-container-low;
+    border-radius: t.$radius-lg;
+    padding: 12px;
+  }
+
+  &__label {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-sm;
+    color: t.$secondary;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  &__value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+
+    .material-symbols-outlined { color: t.$primary-container; font-size: 16px; }
+  }
+
+  &__sub {
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+  }
+
+  &__mode {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-md;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__input-inline {
+    border: none;
+    background: transparent;
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 700;
+    color: t.$on-surface;
+    width: 100%;
+
+    &:focus { outline: none; }
+  }
+
+  &__input-age {
+    width: 42px;
+    font-size: t.$fs-headline-sm;
+    text-align: right;
+  }
+  &__yo {
+  font-family: t.$font-body;
+  font-size: t.$fs-headline-sm;
+  font-weight: 700;
+  color: t.$on-surface;
+}
+
+  &__input-dob,
+  &__input-time {
+    border: none;
+    background: transparent;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+    margin-top: 2px;
+    margin-left: auto;
+
+    &:focus { outline: none; }
+  }
+
+  &__mode-toggle {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+
+    button {
+      flex: 1;
+      border: none;
+      padding: 4px 8px;
+      border-radius: t.$radius-default;
+      background: t.$surface-container;
+      color: t.$secondary;
+      font-family: t.$font-body;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+
+      &.active {
+        background: t.$primary-container;
+        color: t.$on-primary;
+      }
+    }
+  }
+
+  &__yo {
+  font-family: t.$font-body;
+  font-size: t.$fs-headline-sm;
+  font-weight: 700;
+  color: t.$on-surface;
+}
+
+&__sex-toggle {
+  display: flex;
+  gap: 2px;
+  margin-left: 8px;
+
+  button {
+    width: 28px;
+    height: 24px;
+    border: none;
+    border-radius: t.$radius-default;
+    background: t.$surface-container;
+    color: t.$secondary;
+    font-family: t.$font-body;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &.active {
+      background: t.$primary-container;
+      color: t.$on-primary;
+    }
+  }
+}
+
+&__input-dob {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: none;
+  background: transparent;
+  font-family: t.$font-mono;
+  font-size: 12px;
+  color: t.$secondary;
+  padding: 0;
+
+  &:focus { outline: none; }
+
+  /* Make the native calendar icon match the palette a bit better */
+  &::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+&__input-age {
+  width: 48px;
+  text-align: right;
+}
+
+
+  // … existing styles …
+
+  &__allergies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: t.$space-md;
+  }
+
+  &__allergies-label {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-caps;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: t.$secondary;
+  }
+
+  &__allergy-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: t.$radius-full;
+    font-family: t.$font-body;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    &--severe {
+      background: rgba(t.$error-container, 0.7);
+      color: t.$tertiary-container;
+    }
+
+    &--mild {
+      background: rgba(t.$primary-container, 0.12);
+      color: t.$primary-container;
+    }
+  &--mild {
+      background: rgba(t.$primary-container, 0.12);
+      color: t.$primary-container;
+    }
+    &--moderate {
+      background: rgba(#f59e0b, 0.15);
+      color: #b45309;
+    }
+    &--severe {
+      background: rgba(t.$error-container, 0.7);
+      color: t.$tertiary-container;
+    }
+  }
+  &__allergy-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  &__allergy-input {
+    height: 28px;
+    padding: 0 8px;
+    border: none;
+    border-radius: t.$radius-default;
+    background: t.$surface-container-low;
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$on-surface;
+    min-width: 120px;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(t.$primary-container, 0.25);
+    }
+  }
+
+  &__allergy-select {
+    height: 28px;
+    padding: 0 6px;
+    border: none;
+    border-radius: t.$radius-default;
+    background: t.$surface-container-low;
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$on-surface;
+    cursor: pointer;
+  }
+
+  &__allergy-confirm {
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: t.$radius-default;
+    background: t.$primary-container;
+    color: t.$on-primary;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__allergy-cancel {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: t.$radius-default;
+    background: t.$surface-container;
+    color: t.$secondary;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  &__allergy-remove {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+
+  &__allergy-add {
+    border: none;
+    background: transparent;
+    color: t.$primary-container;
+    font-family: t.$font-body;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+
+  &__mrn-input {
+    // reuse your existing scanner input styles
+    // just make sure the placeholder is visible
+    width: 100%;
+      height: 44px;
+      padding: 0 150px 0 44px;
+      border: none;
+      border-radius: t.$radius-lg;
+      background: t.$surface-container-low;
+      font-family: t.$font-mono;
+      font-size: t.$fs-mono-value;
+      font-weight: 600;
+      color: t.$on-surface;
+  }
+
+  
+  
+}
+

@@ -1,0 +1,28 @@
+@use 'ui';
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+/* Material Symbols (keep your existing import) */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background-color: t.$surface;          /* #f8f9ff – the soft cool tint */
+  color: t.$on-surface;
+  font-family: t.$font-body;
+  font-size: t.$fs-body-md;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* Optional: hide scrollbars like the original design */
+::-webkit-scrollbar {
+  display: none;
+}

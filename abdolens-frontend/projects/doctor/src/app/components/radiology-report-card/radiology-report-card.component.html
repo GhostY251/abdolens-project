@@ -1,0 +1,55 @@
+<section class="ab-card">
+  <div class="ab-card__head">
+    <h3 class="ab-card__title"><span class="material-symbols-outlined">radiology</span>Radiology</h3>
+    <span class="ab-chip ab-mono">{{ statusText }}<span *ngIf="data.radiology.draftsInProgress"> · {{ data.radiology.draftsInProgress }} draft</span></span>
+  </div>
+
+  <div class="ab-stack">
+    <div *ngFor="let r of data.radiology.reports" class="ab-stack" style="gap:0.4rem">
+      <div class="ab-row ab-row--between ab-small">
+        <div>
+          <strong>{{ r.examLabel }}</strong>
+          <div class="ab-muted">{{ r.signedBy?.fullName }} · {{ clock(r.signedAt) }}</div>
+        </div>
+        <span class="ab-chip" [class.ab-chip--critical]="r.conclusion === 'CRITICAL'" [class.ab-chip--urgent]="r.conclusion === 'ABNORMAL'" [class.ab-chip--ok]="r.conclusion === 'NORMAL'">{{ enumLabel(r.conclusion) }}</span>
+      </div>
+      <div class="ab-card ab-card--flat ab-small" style="border-left:2px solid #005c55">
+        <span class="ab-caps" style="color:#005c55">Impression</span>
+        <p style="margin:0.2rem 0 0">{{ r.impression }}</p>
+      </div>
+      <div *ngIf="r.addenda.length" class="ab-small ab-muted">+ {{ r.addenda.length }} addendum</div>
+      <button type="button" class="ab-btn ab-btn--sm ab-btn--block" (click)="open = r">
+        <span class="material-symbols-outlined">description</span>View full report
+      </button>
+    </div>
+    <div class="ab-small ab-muted" *ngIf="!data.radiology.reports.length">No signed report yet.</div>
+
+    <div *ngIf="data.actions.canRequestRadiology" class="ab-stack" style="border-top:1px solid #dce9ff; padding-top:0.6rem">
+      <span class="ab-caps">Request radiology</span>
+      <input class="ab-input" [(ngModel)]="note" placeholder="What should radiology look for?" maxlength="500" />
+      <select class="ab-select" [(ngModel)]="exam">
+        <option value="">Exam: radiologist decides</option>
+        <option *ngFor="let e of exams" [value]="e.exam">{{ e.label }}</option>
+      </select>
+      <button type="button" class="ab-btn ab-btn--sm ab-btn--primary" style="align-self:flex-end" [disabled]="busy" (click)="send()">Submit order</button>
+    </div>
+    <div class="ab-small ab-muted" *ngIf="!data.actions.canRequestRadiology && !data.admission.readOnly && !data.admission.takenByMe">Take the case to request radiology.</div>
+  </div>
+</section>
+
+<div class="ab-backdrop" *ngIf="open" (click)="open = null">
+  <div class="ab-modal ab-modal--wide" (click)="$event.stopPropagation()">
+    <div class="ab-row ab-row--between">
+      <h2 class="ab-h2">{{ open.examLabel }}</h2>
+      <button type="button" class="ab-btn ab-btn--sm" (click)="open = null"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="ab-small ab-muted">Signed by {{ open.signedBy?.fullName }} on {{ dateTime(open.signedAt) }} · Conclusion: {{ enumLabel(open.conclusion) }}</div>
+    <div *ngIf="open.technique"><span class="ab-caps">Technique</span><p class="ab-pre">{{ open.technique }}</p></div>
+    <div><span class="ab-caps">Findings</span><p class="ab-pre">{{ open.findings }}</p></div>
+    <div><span class="ab-caps">Impression</span><p class="ab-pre">{{ open.impression }}</p></div>
+    <div *ngFor="let a of open.addenda" class="ab-banner ab-small">
+      <span class="material-symbols-outlined">post_add</span>
+      <span><strong>Addendum</strong> ({{ a.addedBy.fullName }}, {{ dateTime(a.addedAt) }}): {{ a.text }}</span>
+    </div>
+  </div>
+</div>

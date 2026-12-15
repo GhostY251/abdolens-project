@@ -1,0 +1,45 @@
+<section class="vtc">
+  <div class="vtc__header">
+    <div>
+      <h3>Vitals Across 4 Visits</h3>
+      <span class="vtc__range">Jun 2021 → Nov 2023 → Mar 2025 → Today</span>
+    </div>
+    <span class="material-symbols-outlined vtc__icon">show_chart</span>
+  </div>
+
+ <ng-container *ngFor="let s of series">
+  <div class="vtc__metric">
+    <div class="vtc__metric-top">
+      <span class="vtc__metric-label">{{ s.label }}</span>
+      <div class="vtc__metric-value">
+        <span class="vtc__metric-current" [class.vtc__metric-current--warning]="s.warning">{{ s.current }}</span>
+        <span class="vtc__metric-tag" [class.vtc__metric-tag--warning]="s.warning">{{ s.tag }}</span>
+      </div>
+    </div>
+
+    <div class="vtc__spark">
+      <svg class="vtc__svg" viewBox="0 0 240 32" preserveAspectRatio="none">
+        <defs>
+          <linearGradient [attr.id]="'grad-' + s.id" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" [attr.stop-color]="s.color" stop-opacity="0.3" />
+            <stop offset="100%" [attr.stop-color]="s.color" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path [attr.d]="areaPath(s)" [attr.fill]="'url(#grad-' + s.id + ')'" />
+        <path [attr.d]="linePath(s)" fill="none" [attr.stroke]="s.color" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle *ngFor="let pt of s.points.slice(0, 3)" [attr.cx]="pt.x" [attr.cy]="pt.y" r="3" fill="#FFFFFF" [attr.stroke]="s.color" stroke-width="2" />
+        <circle [attr.cx]="s.points[3].x" [attr.cy]="s.points[3].y" r="4.5" [attr.fill]="s.color" stroke="#FFFFFF" stroke-width="2" />
+      </svg>
+    </div>
+
+    <div class="vtc__labels">
+      <span *ngFor="let lbl of s.pointLabels; let last = last" [class.vtc__labels-peak]="last">{{ lbl }}</span>
+    </div>
+  </div>
+</ng-container>
+
+  <div class="vtc__bp">
+    <span class="vtc__bp-label">Systolic BP History:</span>
+    <span class="vtc__bp-value">{{ bpHistory }}</span>
+  </div>
+</section>

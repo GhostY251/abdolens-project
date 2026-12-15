@@ -1,0 +1,7 @@
+<section class="shui-card" [class.shui-card--padded]="padded">
+  <div class="shui-card__header" *ngIf="title">
+    <span class="material-symbols-outlined" *ngIf="icon">{{ icon }}</span>
+    <h2>{{ title }}</h2>
+  </div>
+  <ng-content></ng-content>
+</section>

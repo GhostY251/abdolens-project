@@ -1,0 +1,13 @@
+<section class="ab-card">
+  <div class="ab-card__head">
+    <h3 class="ab-card__title"><span class="material-symbols-outlined">timeline</span>Episode timeline</h3>
+    <span class="ab-mono ab-small ab-muted">{{ total }}</span>
+  </div>
+  <ul class="ab-timeline">
+    <li *ngFor="let e of events" [ngClass]="css(e)">
+      <div class="t">{{ clock(e.at) }}</div>
+      <div class="l">{{ e.label }}<span class="ab-muted" *ngIf="e.by"> — {{ e.by.fullName }}</span></div>
+      <div class="n" *ngIf="e.note">"{{ e.note }}"</div>
+    </li>
+  </ul>
+</section>

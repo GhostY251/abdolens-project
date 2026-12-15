@@ -1,0 +1,67 @@
+<div class="ab-card ab-stack">
+  <div class="ab-row ab-row--between">
+    <div class="ab-row">
+      <h2 class="ab-h2">Priority queue</h2>
+      <span class="ab-chip ab-mono">{{ data?.counts?.all ?? 0 }} patients</span>
+    </div>
+    <span class="ab-chip" title="The queue refreshes by itself">
+      <span class="ab-dot ab-pulse" style="color:#0f766e"></span> Live
+    </span>
+  </div>
+  <input class="ab-input" type="text" [(ngModel)]="search" placeholder="Search by name, MRN, bay…" />
+  <div class="ab-tabs">
+    <button type="button" class="ab-tab" [class.ab-tab--on]="tab === 'all'" (click)="tab = 'all'">All ({{ data?.counts?.all ?? 0 }})</button>
+    <button type="button" class="ab-tab ab-tab--critical" [class.ab-tab--on]="tab === 'critical'" (click)="tab = 'critical'">Critical ({{ data?.counts?.critical ?? 0 }})</button>
+    <button type="button" class="ab-tab" [class.ab-tab--on]="tab === 'urgent'" (click)="tab = 'urgent'">Urgent ({{ data?.counts?.urgent ?? 0 }})</button>
+    <button type="button" class="ab-tab" [class.ab-tab--on]="tab === 'standard'" (click)="tab = 'standard'">Standard ({{ data?.counts?.standard ?? 0 }})</button>
+  </div>
+</div>
+
+<div class="pq__list">
+  <div class="ab-empty" *ngIf="!loading && rows.length === 0">
+    <span class="material-symbols-outlined">inbox</span>
+    No open patients here.
+  </div>
+
+  <div
+    *ngFor="let row of rows"
+    class="ab-queue-item"
+    [ngClass]="'ab-queue-item--' + urgencyClass(row.urgency)"
+    [class.ab-queue-item--active]="row.admissionId === activeId"
+    (click)="select.emit(row)"
+  >
+    <div class="ab-queue-item__top">
+      <span class="ab-chip" [ngClass]="'ab-chip--' + urgencyClass(row.urgency)">
+        <span class="ab-dot"></span>{{ urgencyLabel(row.urgency) }}
+      </span>
+      <span class="ab-mono ab-small ab-muted">
+        <span class="material-symbols-outlined" style="font-size:13px">timer</span> {{ waited(row.elapsedMinutes) }} waiting
+      </span>
+    </div>
+    <div class="ab-row ab-row--between">
+      <p class="ab-queue-item__name">{{ row.patient.fullName }}, {{ row.patient.ageYears }} {{ sexShort(row.patient.sex) }}</p>
+      <span class="ab-mono ab-small ab-muted">{{ row.bay?.code ?? 'No bay' }}</span>
+    </div>
+    <p class="ab-queue-item__text">{{ row.chiefComplaint ?? 'No complaint recorded' }}</p>
+
+    <div class="ab-queue-item__foot">
+      <span class="ab-chip" [ngClass]="'ab-chip--' + stageChip(row).tone">
+        {{ stageChip(row).text }}<span *ngIf="row.ai.outdated" title="New data arrived after the AI answer"> · outdated</span>
+      </span>
+      <div class="ab-row">
+        <button *ngIf="row.hasHistory; else noHistory" type="button" class="ab-btn ab-btn--sm" (click)="onHistory(row, $event)">History</button>
+        <ng-template #noHistory><span class="ab-small ab-muted">No history</span></ng-template>
+
+        <span *ngIf="row.takenByMe" class="ab-chip ab-chip--solid">Assigned to you</span>
+        <button *ngIf="!row.attending" type="button" class="ab-btn ab-btn--sm ab-btn--ghost" (click)="onTake(row, $event, false)">Take case</button>
+        <button *ngIf="row.attending && !row.takenByMe" type="button" class="ab-btn ab-btn--sm" [title]="'Taken by ' + row.attending.fullName" (click)="onTake(row, $event, true)">Take over</button>
+      </div>
+    </div>
+    <div *ngIf="row.attending && !row.takenByMe" class="ab-small ab-muted" style="margin-top:0.35rem">Taken by {{ row.attending.fullName }}</div>
+  </div>
+</div>
+
+<div class="ab-banner ab-small">
+  <span class="material-symbols-outlined">shield</span>
+  Synthetic demo patient data · Clinician oversight mandatory
+</div>

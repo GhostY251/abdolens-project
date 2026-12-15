@@ -1,0 +1,127 @@
+<!-- Pulsing alert when any patient has waited too long (visible even if card is scrolled out) -->
+<button
+  type="button"
+  class="lq__wait-indicator"
+  *ngIf="hasWaitingAlert"
+  (click)="focusFirstWaiting()"
+  title="Jump to patient waiting too long"
+>
+  <span class="lq__wait-pulse" aria-hidden="true"></span>
+  <span class="material-symbols-outlined">schedule</span>
+  <span class="lq__wait-text">
+    <strong>{{ waitingPatients.length }}</strong>
+    patient{{ waitingPatients.length > 1 ? 's' : '' }} waiting &gt; 2h
+  </span>
+  <span class="lq__wait-action">View</span>
+</button>
+
+<shui-card>
+  <div class="lq__header">
+    <div class="lq__title">
+      <span class="material-symbols-outlined">dynamic_feed</span>
+      <h2>Lab Queue</h2>
+    </div>
+    <span class="lq__count">{{ urgentItems.length + routineItems.length }} Active</span>
+  </div>
+
+  <div class="lq__search">
+    <span class="material-symbols-outlined">search</span>
+    <input type="text" [(ngModel)]="searchValue" placeholder="Filter patient or bed..." />
+  </div>
+
+  <div class="lq__filters">
+    <button [class.active]="filter === 'all'" (click)="setFilter('all')">All ({{ urgentItems.length + routineItems.length }})</button>
+    <button [class.active]="filter === 'urgent'" (click)="setFilter('urgent')">Urgent ({{ urgentItems.length }})</button>
+    <button [class.active]="filter === 'routine'" (click)="setFilter('routine')">Routine ({{ routineItems.length }})</button>
+  </div>
+</shui-card>
+
+<div class="lq__section" *ngIf="filter !== 'routine'">
+  <div class="lq__section-header">
+    <span class="lq__section-dot lq__section-dot--urgent"></span>
+    <span class="lq__section-title">Urgent — Triage Flagged</span>
+    <span class="lq__section-count">{{ urgentItems.length }} Cases</span>
+  </div>
+
+  <div
+    class="lq__card"
+    [class.lq__card--active]="item.id === activeId"
+    [class.lq__card--waiting-alert]="item.waitingAlert"
+    *ngFor="let item of urgentItems"
+    (click)="select.emit(item)"
+  >
+    <div class="lq__card-top">
+      <div>
+        <div class="lq__card-name-row">
+          <span class="lq__card-name">{{ item.name }}</span>
+          <span class="lq__card-age">{{ item.age }} {{ item.sex }}</span>
+        </div>
+        <div class="lq__card-meta">
+          <span class="lq__card-bay" [class.lq__card-bay--missing]="!item.bay || item.bay === 'Unassigned'">
+            {{ item.bay && item.bay !== 'Unassigned' ? item.bay : 'No bay' }}
+          </span>
+          <span [class.lq__elapsed--alert]="item.waitingAlert">{{ item.elapsed }} elapsed</span>
+        </div>
+      </div>
+      <shui-status-badge [level]="item.acuity"></shui-status-badge>
+    </div>
+
+    <div class="lq__waiting-banner" *ngIf="item.waitingAlert">
+      <span class="material-symbols-outlined">schedule</span>
+      Waiting too long — results may be ready
+    </div>
+
+    <div class="lq__card-status">
+      <span class="material-symbols-outlined" *ngIf="item.statusIcon">{{ item.statusIcon }}</span>
+      <span class="lq__card-status-dot" *ngIf="!item.statusIcon"></span>
+      {{ item.statusLabel }}
+    </div>
+
+    <p class="lq__card-complaint">{{ item.complaint }}</p>
+  </div>
+</div>
+
+<div class="lq__section" *ngIf="filter !== 'urgent'">
+  <div class="lq__section-header">
+    <span class="lq__section-dot lq__section-dot--routine"></span>
+    <span class="lq__section-title">Routine Worklist</span>
+    <span class="lq__section-count">{{ routineItems.length }} Cases</span>
+  </div>
+
+  <div
+    class="lq__card"
+    [class.lq__card--active]="item.id === activeId"
+    [class.lq__card--waiting-alert]="item.waitingAlert"
+    *ngFor="let item of routineItems"
+    (click)="select.emit(item)"
+  >
+    <div class="lq__card-top">
+      <div>
+        <div class="lq__card-name-row">
+          <span class="lq__card-name">{{ item.name }}</span>
+          <span class="lq__card-age">{{ item.age }} {{ item.sex }}</span>
+        </div>
+        <div class="lq__card-meta">
+          <span class="lq__card-bay" [class.lq__card-bay--missing]="!item.bay || item.bay === 'Unassigned'">
+            {{ item.bay && item.bay !== 'Unassigned' ? item.bay : 'No bay' }}
+          </span>
+          <span [class.lq__elapsed--alert]="item.waitingAlert">{{ item.elapsed }} elapsed</span>
+        </div>
+      </div>
+      <shui-status-badge [level]="item.acuity"></shui-status-badge>
+    </div>
+
+    <div class="lq__waiting-banner" *ngIf="item.waitingAlert">
+      <span class="material-symbols-outlined">schedule</span>
+      Waiting too long — results may be ready
+    </div>
+
+    <div class="lq__card-status">
+      <span class="material-symbols-outlined" *ngIf="item.statusIcon">{{ item.statusIcon }}</span>
+      <span class="lq__card-status-dot" *ngIf="!item.statusIcon"></span>
+      {{ item.statusLabel }}
+    </div>
+
+    <p class="lq__card-complaint">{{ item.complaint }}</p>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<header class="topbar">
+  <div class="topbar__logo">
+    <img *ngIf="logoUrl" [src]="logoUrl" alt="Logo" />
+    <span class="topbar__brand">AbdoLens</span>
+    <span class="topbar__dept" *ngIf="department">{{ department }}</span>
+  </div>
+
+  <div class="topbar__right">
+    <div class="topbar__clock">
+      <span class="material-symbols-outlined">schedule</span>
+      <span>{{ time }}</span>
+    </div>
+
+    <div class="topbar__user" [class.topbar__user--open]="isUserMenuOpen">
+      <button
+        type="button"
+        class="topbar__user-trigger"
+        (click)="toggleUserMenu($event)"
+        [attr.aria-expanded]="isUserMenuOpen"
+        aria-haspopup="true"
+      >
+        <div class="topbar__user-avatar">
+          <span class="material-symbols-outlined">{{ user.initialsIcon || 'person' }}</span>
+          <span class="topbar__user-dot"></span>
+        </div>
+        <div class="topbar__user-text">
+          <span class="topbar__user-name">{{ me()?.name ?? user.name }}</span>
+          <span class="topbar__user-title">{{ me()?.title ?? user.title }}</span>
+        </div>
+        <span class="material-symbols-outlined topbar__user-chevron">expand_more</span>
+      </button>
+
+      <div class="topbar__user-menu" *ngIf="isUserMenuOpen" role="menu">
+        <button type="button" class="topbar__user-menu-item" role="menuitem" (click)="onLogout()">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Log out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

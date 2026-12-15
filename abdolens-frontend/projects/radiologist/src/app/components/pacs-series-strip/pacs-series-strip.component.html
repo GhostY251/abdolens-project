@@ -1,0 +1,139 @@
+<div class="ps">
+  <div class="ps__head">
+    <span class="ps__title">PACS Acquisition Series ({{ frames.length }} Frame Highlights)</span>
+    <div class="ps__head-actions">
+      <button type="button" class="ps__link" (click)="openAll()">View All ({{ frames.length }}) ↗</button>
+      <button type="button" class="ps__link" (click)="openViewer.emit()">Open Full DICOM Viewer ↗</button>
+    </div>
+  </div>
+
+  <div class="ps__carousel">
+    <button
+      type="button"
+      class="ps__arrow ps__arrow--left"
+      [disabled]="!canPrev"
+      (click)="prev()"
+      aria-label="Previous images"
+    >
+      <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+
+    <div class="ps__grid">
+      <div class="ps__frame" *ngFor="let f of visibleFrames">
+        <div class="ps__frame-top">
+          <span>{{ f.title }}</span>
+          <span>{{ f.time }}</span>
+        </div>
+
+        <div class="ps__screen" [ngSwitch]="kindOf(f)">
+          <!-- Prefer real image from assets when present; SVG fallback for demo -->
+          <img
+            *ngIf="f.src"
+            class="ps__img"
+            [src]="'assets/' + f.src"
+            [alt]="f.title"
+            (error)="$any($event.target).style.display='none'"
+          />
+
+          <svg *ngSwitchCase="'gb'" viewBox="0 0 160 90" fill="none">
+            <path d="M10,85 C40,40 120,40 150,85" stroke="#bdc9c6" stroke-opacity="0.6" stroke-dasharray="2,2" stroke-width="0.8"></path>
+            <ellipse cx="80" cy="50" rx="36" ry="18" fill="#12263f" stroke="#a3faef" stroke-width="1.8"></ellipse>
+            <circle cx="62" cy="53" r="5" fill="#ffffff"></circle>
+            <path d="M62,58 L54,85 L70,85 Z" fill="#061c35" opacity="0.8"></path>
+            <line x1="80" x2="80" y1="32" y2="40" stroke="#f79009" stroke-width="1.5"></line>
+          </svg>
+
+          <svg *ngSwitchCase="'neck'" viewBox="0 0 160 90" fill="none">
+            <ellipse cx="75" cy="48" rx="28" ry="14" fill="#12263f" stroke="#a3faef" stroke-width="1.5"></ellipse>
+            <circle cx="92" cy="48" r="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"></circle>
+            <path d="M92,54 L84,85 L100,85 Z" fill="#061c35" opacity="0.85"></path>
+            <path d="M52,54 Q75,58 90,52" stroke="#fedf89" stroke-width="2"></path>
+          </svg>
+
+          <svg *ngSwitchCase="'cbd'" viewBox="0 0 160 90" fill="none">
+            <rect x="40" y="38" width="80" height="10" rx="3" fill="#1e3a5f"></rect>
+            <rect x="40" y="52" width="80" height="14" rx="4" fill="#004d40"></rect>
+            <line x1="80" x2="80" y1="38" y2="48" stroke="#10b981" stroke-width="1.5"></line>
+          </svg>
+
+          <span class="ps__num">{{ f.number }}</span>
+        </div>
+
+        <div class="ps__frame-foot">
+          <span class="ps__caption" [ngClass]="'ps__caption--' + f.captionTone">{{ f.caption }}</span>
+          <span class="ps__sub">{{ f.sub }}</span>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="ps__arrow ps__arrow--right"
+      [disabled]="!canNext"
+      (click)="next()"
+      aria-label="Next images"
+    >
+      <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+  </div>
+
+  <div class="ps__dots" *ngIf="frames.length > 3">
+    <span
+      class="ps__dot"
+      *ngFor="let _ of frames; let i = index"
+      [class.ps__dot--active]="i >= startIndex && i < startIndex + 3"
+    ></span>
+  </div>
+</div>
+
+<!-- View All modal -->
+<div class="ps-modal" *ngIf="showAll" (click)="closeAll()">
+  <div class="ps-modal__panel" (click)="$event.stopPropagation()">
+    <div class="ps-modal__head">
+      <h3>All PACS Frames ({{ frames.length }})</h3>
+      <button type="button" class="ps-modal__close" (click)="closeAll()" aria-label="Close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="ps-modal__grid">
+      <div class="ps__frame" *ngFor="let f of frames">
+        <div class="ps__frame-top">
+          <span>{{ f.title }}</span>
+          <span>{{ f.time }}</span>
+        </div>
+        <div class="ps__screen" [ngSwitch]="kindOf(f)">
+          <img
+            *ngIf="f.src"
+            class="ps__img"
+            [src]="'assets/' + f.src"
+            [alt]="f.title"
+            (error)="$any($event.target).style.display='none'"
+          />
+          <svg *ngSwitchCase="'gb'" viewBox="0 0 160 90" fill="none">
+            <path d="M10,85 C40,40 120,40 150,85" stroke="#bdc9c6" stroke-opacity="0.6" stroke-dasharray="2,2" stroke-width="0.8"></path>
+            <ellipse cx="80" cy="50" rx="36" ry="18" fill="#12263f" stroke="#a3faef" stroke-width="1.8"></ellipse>
+            <circle cx="62" cy="53" r="5" fill="#ffffff"></circle>
+            <path d="M62,58 L54,85 L70,85 Z" fill="#061c35" opacity="0.8"></path>
+            <line x1="80" x2="80" y1="32" y2="40" stroke="#f79009" stroke-width="1.5"></line>
+          </svg>
+          <svg *ngSwitchCase="'neck'" viewBox="0 0 160 90" fill="none">
+            <ellipse cx="75" cy="48" rx="28" ry="14" fill="#12263f" stroke="#a3faef" stroke-width="1.5"></ellipse>
+            <circle cx="92" cy="48" r="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"></circle>
+            <path d="M92,54 L84,85 L100,85 Z" fill="#061c35" opacity="0.85"></path>
+            <path d="M52,54 Q75,58 90,52" stroke="#fedf89" stroke-width="2"></path>
+          </svg>
+          <svg *ngSwitchCase="'cbd'" viewBox="0 0 160 90" fill="none">
+            <rect x="40" y="38" width="80" height="10" rx="3" fill="#1e3a5f"></rect>
+            <rect x="40" y="52" width="80" height="14" rx="4" fill="#004d40"></rect>
+            <line x1="80" x2="80" y1="38" y2="48" stroke="#10b981" stroke-width="1.5"></line>
+          </svg>
+          <span class="ps__num">{{ f.number }}</span>
+        </div>
+        <div class="ps__frame-foot">
+          <span class="ps__caption" [ngClass]="'ps__caption--' + f.captionTone">{{ f.caption }}</span>
+          <span class="ps__sub">{{ f.sub }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<section class="cc">
+  <div class="cc__head">
+    <div class="cc__title">
+      <span class="material-symbols-outlined">clinical_notes</span>
+      <h3>Imaging Request &amp; Safety Context</h3>
+    </div>
+    <span class="cc__risk" *ngIf="riskLabel">{{ riskLabel }}</span>
+  </div>
+
+  <div class="cc__complaint">
+    <span class="cc__eyebrow">Reason for Exam</span>
+    <p>{{ complaint || 'No note from the requester.' }}</p>
+  </div>
+
+  <shui-vitals-strip [vitals]="vitals" *ngIf="vitals.length"></shui-vitals-strip>
+
+  <div class="cc__triggers" [class.cc__triggers--clear]="!triggers.length">
+    <span class="cc__triggers-title">
+      <span class="material-symbols-outlined">{{ triggers.length ? 'warning' : 'verified' }}</span>
+      Contrast Safety · Allergies
+    </span>
+    <div class="cc__triggers-grid" *ngIf="triggers.length">
+      <div class="cc__trigger" *ngFor="let tr of triggers">
+        <span class="cc__trigger-main" [ngClass]="'cc__trigger-main--' + tr.tone">{{ tr.title }}</span>
+        <span class="cc__trigger-sub">{{ tr.sub }}</span>
+      </div>
+    </div>
+    <p class="cc__note" *ngIf="examNote"><strong>Request:</strong> {{ examNote }}</p>
+    <div class="cc__cancel" *ngIf="canCancel">
+      <button type="button" (click)="cancelRequest.emit()">
+        <span class="material-symbols-outlined">block</span> Cancel this request
+      </button>
+    </div>
+  </div>
+</section>

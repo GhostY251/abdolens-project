@@ -1,0 +1,138 @@
+<main class="rd">
+  <div class="rd__grid">
+    <aside class="rd__queue">
+      <app-radiology-queue
+        [urgentItems]="urgentItems"
+        [routineItems]="routineItems"
+        [activeId]="activeId"
+        (select)="selectPatient($event)"
+      ></app-radiology-queue>
+    </aside>
+
+    <section class="rd__workspace" *ngIf="detail as d">
+      <!-- Alert from the signed report (critical finding / acute finding / nothing acute) -->
+      <div class="rd-alert" *ngIf="d.alert as a"
+        [class.rd-alert--critical]="a.level === 'CRITICAL'"
+        [class.rd-alert--urgent]="a.level === 'URGENT'"
+        [class.rd-alert--clear]="a.kind === 'NO_ACUTE_FINDING'">
+        <span class="rd-alert__bar"></span>
+        <span class="material-symbols-outlined rd-alert__icon">{{ a.kind === 'NO_ACUTE_FINDING' ? 'check_circle' : 'warning' }}</span>
+        <div class="rd-alert__body">
+          <span class="rd-alert__title">{{ a.title }}</span>
+          <span class="rd-alert__text">{{ a.message }}</span>
+        </div>
+        <button type="button" class="rd-alert__btn" *ngIf="d.actions.canDowngrade" [disabled]="busy" (click)="downgrade()">Downgrade to Standard</button>
+      </div>
+
+      <app-patient-ribbon
+        [initials]="initials(d.patient.fullName)"
+        [name]="d.patient.fullName + ', ' + d.patient.ageYears + ' ' + (d.patient.sex === 'FEMALE' ? 'F' : 'M')"
+        [bay]="d.admission.bay?.code ?? 'No bay'"
+        [mrn]="d.patient.mrn"
+        idLabel="Arrived"
+        [accession]="clock(d.admission.arrivedAt)"
+        [orderingLabel]="d.request ? (d.request.source === 'LAB' ? 'Requested by the Lab' : 'Requested by the Doctor') : 'Request'"
+        [orderingName]="d.request?.by?.fullName ?? '—'"
+        [orderedStudy]="d.reports.length ? d.reports[d.reports.length - 1].examLabel : (d.request?.suggestedExam?.label ?? 'Exam not chosen yet')"
+        [acuity]="acuity"
+        [allergies]="ribbonAllergies"
+      ></app-patient-ribbon>
+
+      <div class="rd-lock" *ngIf="d.admission.readOnly">
+        <span class="material-symbols-outlined">lock</span>
+        This visit is closed by the doctor: everything is read only.
+      </div>
+
+      <app-clinical-context-card
+        [riskLabel]="'Radiology: ' + enumLabel(d.admission.radiologyStatus)"
+        [complaint]="d.reasonForExam ?? ''"
+        [vitals]="contextTiles"
+        [triggers]="allergyTiles"
+        [examNote]="requestNote"
+        [canCancel]="d.actions.canCancelRequest"
+        (cancelRequest)="cancelRequest()"
+      ></app-clinical-context-card>
+
+      <app-report-entry-panel
+        [catalog]="catalog"
+        [draft]="draft"
+        [viewing]="viewing"
+        [signer]="signer"
+        [signerRole]="signerRole"
+        [busy]="busy"
+        [dirty]="dirty"
+        [canVoidDraft]="canVoidDraft"
+        (edited)="dirty = true"
+        (saveDraft)="saveDraft()"
+        (sign)="sign($event)"
+        (voidReport)="voidCurrent()"
+        (addAddendum)="addAddendum($event)"
+      ></app-report-entry-panel>
+    </section>
+
+    <section class="rd__workspace rd__empty" *ngIf="!detail">
+      <span class="material-symbols-outlined">inbox</span>
+      <p>{{ urgentItems.length || routineItems.length ? 'Choose a patient in the queue.' : 'Queue is empty — no studies waiting for interpretation.' }}</p>
+    </section>
+
+    <aside class="rd__side" *ngIf="detail as d">
+      <app-audit-timeline [bay]="d.admission.bay?.code ?? null" [entries]="auditEntries"></app-audit-timeline>
+
+      <!-- Exams of this visit (same look as the side cards) -->
+      <section class="rd-exams">
+        <div class="rd-exams__head">
+          <span class="material-symbols-outlined">fact_check</span>
+          <h3>Exams for this Patient</h3>
+        </div>
+        <div class="rd-exams__list">
+          <p class="rd-exams__none" *ngIf="!d.reports.length">No report yet.</p>
+          <button type="button" class="rd-exams__item" *ngFor="let r of d.reports"
+            [class.rd-exams__item--on]="(draft?.reportId ?? viewing?.id) === r.id"
+            (click)="pickReport(r)">
+            <span class="rd-exams__name">{{ r.examLabel }}</span>
+            <span class="rd-exams__state" [class.rd-exams__state--draft]="r.status === 'DRAFT'">{{ r.status === 'DRAFT' ? 'Draft' : 'Signed' }}</span>
+            <span class="rd-exams__by">{{ r.status === 'SIGNED' ? 'Signed by ' + r.signedBy?.fullName + ' · ' + clock(r.signedAt) : 'Started by ' + r.createdBy.fullName + ' · ' + clock(r.createdAt) }}</span>
+          </button>
+        </div>
+        <button type="button" class="rd-exams__add" *ngIf="d.actions.canCreateReport && draft?.reportId !== null" (click)="newReport()">+ New Exam</button>
+        <button type="button" class="rd-exams__done" *ngIf="d.actions.canComplete" [disabled]="busy" (click)="complete()">
+          <span class="material-symbols-outlined">task_alt</span> Radiology Done
+        </button>
+        <button type="button" class="rd-exams__add" *ngIf="d.actions.canReopen" [disabled]="busy" (click)="reopen()">Reopen Radiology</button>
+      </section>
+
+      <app-downstream-receptors [items]="downstreamItems"></app-downstream-receptors>
+    </aside>
+  </div>
+</main>
+
+<div class="rd-pill">
+  <span class="rd-pill__dot"></span>
+  <span>Synthetic clinical data · AI diagnostic assist active</span>
+</div>
+
+<!-- Reason / confirm dialog -->
+<div class="rd-modal" *ngIf="ask as a">
+  <div class="rd-modal__box" role="dialog" aria-modal="true">
+    <h3>{{ a.title }}</h3>
+    <textarea rows="3" [(ngModel)]="a.text" [placeholder]="a.placeholder"></textarea>
+    <div class="rd-modal__actions">
+      <button type="button" class="rd-modal__btn" (click)="ask = null">Back</button>
+      <button type="button" class="rd-modal__btn" [class.rd-modal__btn--danger]="a.danger" [class.rd-modal__btn--primary]="!a.danger"
+        [disabled]="a.required && a.text.trim().length < 3" (click)="confirmAsk()">{{ a.confirm }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full-screen loader (same pattern as lab) -->
+<div class="rd-loader" *ngIf="busy">
+  <div class="rd-loader__card">
+    <div class="rd-loader__spinner"></div>
+    <p>Saving…</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="rd-toast" *ngIf="toastVisible" [class]="'rd-toast rd-toast--' + toastTone">
+  {{ toastMessage }}
+</div>

@@ -1,0 +1,68 @@
+<shui-card>
+  <div class="lf__header">
+    <div>
+      <h2>Lab Results Entry Form</h2>
+      <p *ngIf="editable">Type only the tests that were ordered. Flags update as you type; nothing is saved until you press a save button.</p>
+      <p *ngIf="!editable">Results are locked (lab done or visit closed). Reopen the lab to add or fix a value.</p>
+    </div>
+    <span class="lf__count">{{ populated }} / {{ totalParams }} Parameters Populated</span>
+  </div>
+
+  <div class="lf__category" *ngFor="let cat of categories; trackBy: byTitle">
+    <button
+      type="button"
+      class="lf__category-header lf__category-header--btn"
+      (click)="toggleCategory(cat.title)"
+      [attr.aria-expanded]="isOpen(cat.title)"
+    >
+      <div class="lf__category-title">
+        <span class="material-symbols-outlined" *ngIf="cat.icon">{{ cat.icon }}</span>
+        <span>{{ cat.title }}</span>
+        <span class="lf__category-tag" *ngIf="cat.flagTag">{{ cat.flagTag }}</span>
+        <span class="lf__category-count">{{ cat.fields.length }}</span>
+      </div>
+      <div class="lf__category-right">
+        <span class="lf__category-sub">{{ cat.subLabel }}</span>
+        <span class="material-symbols-outlined lf__chevron" [class.open]="isOpen(cat.title)">expand_more</span>
+      </div>
+    </button>
+
+    <div class="lf__category-grid" *ngIf="isOpen(cat.title)">
+      <shui-lab-value-tile
+        *ngFor="let f of cat.fields; trackBy: byLabel"
+        [labValue]="f"
+        [editable]="editable"
+        [minMaxEditable]="false"
+        placeholder="—"
+        (valueChange)="onTileChange()"
+      ></shui-lab-value-tile>
+    </div>
+  </div>
+
+  <div class="lf__footer">
+    <ng-container *ngIf="editable">
+      <div class="lf__void" *ngIf="savedFields.length">
+        <span>Wrong value saved?</span>
+        <select [(ngModel)]="voidTest">
+          <option value="">Choose a test…</option>
+          <option *ngFor="let f of savedFields" [value]="f.test">{{ f.label }} ({{ f.savedValue }} {{ f.unit }})</option>
+        </select>
+        <button type="button" class="lf__btn-ghost" [disabled]="!voidTest || busy" (click)="voidValue.emit(voidTest); voidTest = ''">Void</button>
+      </div>
+      <span class="lf__spacer"></span>
+      <span class="lf__typed" *ngIf="typed.length">{{ typed.length }} new value{{ typed.length > 1 ? 's' : '' }} not saved</span>
+      <button type="button" class="lf__btn-secondary" [disabled]="busy || !typed.length" (click)="onSaveProgress()">
+        <span class="material-symbols-outlined">save</span> Save progress
+      </button>
+      <button type="button" class="lf__btn-primary" [disabled]="busy || !canComplete && !typed.length" (click)="onComplete()">
+        <span class="material-symbols-outlined">task_alt</span> Save results (done)
+      </button>
+    </ng-container>
+    <ng-container *ngIf="!editable && canReopen">
+      <span class="lf__spacer"></span>
+      <button type="button" class="lf__btn-secondary" [disabled]="busy" (click)="reopen.emit()">
+        <span class="material-symbols-outlined">lock_open</span> Reopen lab
+      </button>
+    </ng-container>
+  </div>
+</shui-card>

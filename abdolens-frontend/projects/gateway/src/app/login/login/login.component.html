@@ -1,0 +1,99 @@
+<header class="gateway-header">
+  <div class="gateway-header__left">
+    <span class="material-symbols-outlined">verified_user</span>
+    <span>HOSPITAL WORKSTATION GATEWAY • TERMINAL LOCK</span>
+  </div>
+  
+</header>
+
+<main class="gateway-main">
+  <div class="login-card">
+    <div class="login-card__brand">
+      <div class="login-card__logo">
+        <img alt="AbdoLens" src="assets/logo.png" />
+      </div>
+      <div class="login-card__title">
+        <span class="login-card__name">AbdoLens</span>
+        
+      </div>
+      <div class="login-card__scope">
+        <span class="pulse-dot pulse-dot--sm"></span>
+        EMERGENCY TRIAGE • ACUTE ABDOMEN
+      </div>
+      <h1>Staff Sign In</h1>
+      <p>Hospital Intranet &amp; Workstation Access • Direct Role Dispatch</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="staffId">
+          <span>Staff ID</span>
+          <span class="field__hint">BADGE / RFID</span>
+        </label>
+        <div class="field__input">
+          <span class="material-symbols-outlined">badge</span>
+          <input id="staffId" formControlName="staffId" type="text" placeholder="e.g. N-1001 or D-4001" />
+        </div>
+        <span class="field__caption">Issued by Clinical IT / Medical Staff Affairs</span>
+      </div>
+
+      <div class="field">
+        <div class="field__label-row">
+          <label for="password">Password</label>
+          <span class="field__hint">HIGH SECURITY</span>
+        </div>
+        <div class="field__input">
+          <span class="material-symbols-outlined">key</span>
+          <input
+            id="password"
+            formControlName="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            placeholder="Enter institutional credentials"
+          />
+          <button type="button" (click)="togglePassword()">
+            <span class="material-symbols-outlined">
+              {{ showPassword() ? 'visibility_off' : 'visibility' }}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="error-alert info-alert" *ngIf="info() && !errorVisible()">
+        <span class="material-symbols-outlined">info</span>
+        <span>{{ info() }}</span>
+      </div>
+
+      <div class="error-alert" *ngIf="errorVisible()">
+        <span class="material-symbols-outlined">error</span>
+        <span>{{ errorText() }}</span>
+        <button type="button" (click)="dismissError()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="loading()">
+        <span>{{ loading() ? 'Authenticating Terminal...' : 'Sign In' }}</span>
+        <span class="material-symbols-outlined" *ngIf="!loading()">arrow_forward</span>
+      </button>
+
+      <p class="forgot">
+        Forgot your password? <strong>Contact your department administrator.</strong>
+      </p>
+    </form>
+  </div>
+
+  <div class="badges">
+    <div class="badges__routing">
+      <strong>DIRECT DEPARTMENT ROUTING:</strong>
+      NURSE TRIAGE • LAB CONSOLE • EMERGENCY RADIOLOGY • ACUTE ABDOMEN CASE REVIEW
+    </div>
+    <div class="badges__row">
+      <span><span class="material-symbols-outlined">lan</span> One sign-in, routed to your department</span>
+      <span><span class="material-symbols-outlined">encrypted</span> One active session per staff member</span>
+    </div>
+  </div>
+</main>
+
+<footer class="gateway-footer">
+  <div><span class="material-symbols-outlined">lock</span> RESTRICTED ACCESS • SYNTHETIC DEMO DATA • UNIVERSITY PROJECT</div>
+</footer>

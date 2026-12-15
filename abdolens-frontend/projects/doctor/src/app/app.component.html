@@ -1,0 +1,8 @@
+<ng-container *ngIf="session.ready(); else checking">
+  <shui-topbar department="Case review · Acute abdomen"></shui-topbar>
+  <router-outlet></router-outlet>
+</ng-container>
+
+<ng-template #checking>
+  <div class="ab-empty" style="padding-top: 30vh"><span class="ab-spinner"></span><p>Checking your session…</p></div>
+</ng-template>

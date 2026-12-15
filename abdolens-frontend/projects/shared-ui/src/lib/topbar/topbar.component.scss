@@ -1,0 +1,309 @@
+@use '../styles/tokens' as t;
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-md;
+  padding: 0 t.$gutter-desktop;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+
+  &__logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    gap: 0.75rem;
+
+    img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+    }
+  }
+
+  &__brand {
+    font-weight: 700;
+    font-size: 16px;
+    color: t.$primary;
+    letter-spacing: -0.01em;
+  }
+
+  &__dept {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: t.$secondary;
+    background: t.$surface-container-low;
+    padding: 0.25rem 0.6rem;
+    border-radius: t.$radius-default;
+  }
+
+  &__search {
+    flex: 1;
+    max-width: 36rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+      width: 100%;
+      height: 40px;
+      padding: 0 6rem 0 2.25rem;
+      border: none;
+      border-radius: t.$radius-lg;
+      background: t.$surface-container-low;
+      color: t.$on-surface;
+      font-family: t.$font-body;
+      font-size: t.$fs-body-sm;
+
+      &::placeholder { color: rgba(t.$secondary, 0.7); }
+
+      &:focus {
+        outline: none;
+        background: t.$surface-container-lowest;
+        box-shadow: 0 0 0 2px rgba(t.$primary-container, 0.2);
+      }
+    }
+
+    &-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 18px;
+      color: t.$secondary;
+      pointer-events: none;
+    }
+
+    &-kbd {
+      position: absolute;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      kbd {
+        padding: 2px 6px;
+        border-radius: t.$radius-default;
+        background: t.$surface-container;
+        color: t.$secondary;
+        font-family: t.$font-mono;
+        font-size: 10px;
+      }
+    }
+  }
+
+  &__right {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: t.$space-md;
+    margin-left: auto;
+  }
+
+  &__clock {
+    display: flex;
+    align-items: center;
+    gap: t.$space-xs;
+    padding: 6px t.$space-sm;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    color: t.$on-surface-variant;
+    font-family: t.$font-mono;
+    font-size: t.$fs-mono-value;
+
+    .material-symbols-outlined { font-size: 16px; color: t.$secondary; }
+    .dot { color: rgba(t.$secondary, 0.4); }
+    .pod { color: t.$primary-container; font-weight: 600; }
+  }
+
+  &__bell {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: t.$radius-lg;
+    background: transparent;
+    color: t.$secondary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover { background: t.$surface-container-high; color: t.$on-surface; }
+
+    &-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: t.$radius-full;
+      background: t.$error;
+      color: t.$on-error;
+      font-family: t.$font-mono;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px t.$surface-container-lowest;
+    }
+  }
+
+    &__user {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    &-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border: none;
+      border-radius: t.$radius-full;
+      background: t.$surface-container-low;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: t.$surface-container-high;
+      }
+    }
+
+    &--open &-trigger {
+      background: t.$surface-container-high;
+    }
+
+    &-avatar {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: t.$radius-full;
+      background: t.$primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      .material-symbols-outlined {
+        font-size: 18px;
+        color: t.$on-primary;
+      }
+    }
+
+    &-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: t.$radius-full;
+      background: t.$primary-container;
+      box-shadow: 0 0 0 2px t.$surface-container-lowest;
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    &-name {
+      font-family: t.$font-body;
+      font-size: t.$fs-label-md;
+      font-weight: 600;
+      color: t.$on-surface;
+      line-height: 1;
+    }
+
+    &-title {
+      font-family: t.$font-body;
+      font-size: t.$fs-label-sm;
+      color: t.$secondary;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    &-chevron {
+      font-size: 18px;
+      color: t.$secondary;
+      margin-left: 2px;
+      transition: transform 0.2s;
+    }
+
+    &--open &-chevron {
+      transform: rotate(180deg);
+    }
+
+    // Dropdown
+    &-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 180px;
+      padding: 6px;
+      border-radius: t.$radius-lg;
+      background: t.$surface-container-lowest;
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.08),
+        0 1px 4px rgba(0, 0, 0, 0.04);
+      z-index: 60;
+      animation: topbar-menu-in 0.15s ease-out;
+    }
+
+    &-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: t.$radius-default;
+      background: transparent;
+      color: t.$on-surface;
+      font-family: t.$font-body;
+      font-size: t.$fs-body-sm;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      text-align: left;
+
+      .material-symbols-outlined {
+        font-size: 18px;
+        color: t.$secondary;
+      }
+
+      &:hover {
+        background: t.$surface-container-low;
+        color: t.$error;
+
+        .material-symbols-outlined {
+          color: t.$error;
+        }
+      }
+    }
+  }
+}
+
+@keyframes topbar-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}

@@ -1,0 +1,22 @@
+<section class="ahc">
+  <div class="ahc__header">
+    <div class="ahc__title-block">
+      <div class="ahc__title-row">
+        <span class="ahc__dot"></span>
+        <h3>Key History Used by AI</h3>
+      </div>
+      <span class="ahc__sub">Synthesized for current differential weighting</span>
+    </div>
+    <span class="material-symbols-outlined ahc__icon">psychology</span>
+  </div>
+
+  <div class="ahc__items">
+    <div class="ahc__item" [class.ahc__item--warning]="it.warning" *ngFor="let it of items">
+      <div class="ahc__item-row">
+        <span class="ahc__item-title">{{ it.title }}</span>
+        <span class="ahc__item-tag">{{ it.sourceTag }}</span>
+      </div>
+      <p>{{ it.text }}</p>
+    </div>
+  </div>
+</section>

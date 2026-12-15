@@ -1,0 +1,161 @@
+<section class="rep">
+  <div class="rep__head">
+    <div class="rep__title">
+      <span class="material-symbols-outlined">radiology</span>
+      <h2>Radiology Diagnostic Impression Entry</h2>
+    </div>
+    <span class="rep__acc">{{ examLabel || 'Exam' }} · {{ stateLabel }}</span>
+  </div>
+
+  <!-- ================= DRAFT (editable) ================= -->
+  <ng-container *ngIf="draft as d">
+    <div class="rep__setup">
+      <div>
+        <label class="rep__label">Imaging Modality</label>
+        <select class="rep__select" [(ngModel)]="d.exam" (ngModelChange)="edited.emit()">
+          <option *ngFor="let e of catalog?.exams" [value]="e.exam">{{ e.label }}</option>
+        </select>
+      </div>
+      <div class="rep__setup-wide">
+        <label class="rep__label">Protocol / Transducer Technique</label>
+        <input class="rep__input" type="text" [(ngModel)]="d.technique" (ngModelChange)="edited.emit()" placeholder="e.g. Transabdominal, curvilinear 3.5 MHz probe" />
+      </div>
+    </div>
+
+    <div>
+      <label class="rep__label">Impression (Short Summary for the Doctor) *</label>
+      <input class="rep__input rep__input--tall" type="text" [(ngModel)]="d.impression" (ngModelChange)="edited.emit()" placeholder="e.g. Acute calculous cholecystitis" />
+    </div>
+
+    <div class="rep__impression">
+      <div class="rep__impression-head">
+        <label class="rep__label rep__label--strong">Findings (Full Diagnostic Report) *</label>
+        <div class="rep__impression-tools">
+          <span class="rep__hint">The AI reads this text</span>
+        </div>
+      </div>
+      <div class="rep__textarea-wrap">
+        <textarea rows="7" placeholder="LIVER: …&#10;GALLBLADDER: …&#10;PANCREAS: …" [(ngModel)]="d.findings" (ngModelChange)="edited.emit()"></textarea>
+      </div>
+    </div>
+
+    <div>
+      <label class="rep__label">Conclusion *</label>
+      <div class="rep__concl-row">
+        <button
+          type="button"
+          *ngFor="let c of catalog?.conclusions"
+          class="rep__concl"
+          [ngClass]="'rep__concl--' + c.value.toLowerCase()"
+          [class.rep__concl--on]="d.conclusion === c.value"
+          (click)="setConclusion(c.value)"
+        >
+          <strong>{{ c.label }}</strong>
+          <span>{{ c.hint }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="rep__sign">
+      <div class="rep__sign-left">
+        <span class="material-symbols-outlined">verified_user</span>
+        <div class="rep__sign-text">
+          <span class="rep__sign-name">Will be signed by: {{ signer }}</span>
+          <span class="rep__sign-role">{{ signerRole }}</span>
+        </div>
+      </div>
+      <div class="rep__sign-right">
+        <span class="rep__sign-date">Not signed yet</span>
+        <span class="rep__sign-missing" *ngIf="missing.length">To sign, fill in: {{ missing.join(', ') }}</span>
+        <span class="rep__sign-ok" *ngIf="!missing.length">Ready to sign ✓</span>
+      </div>
+    </div>
+
+    <div class="rep__actions">
+      <div class="rep__actions-left">
+        <button type="button" class="rep__btn" [disabled]="busy" (click)="saveDraft.emit()">Save Draft</button>
+        <button type="button" class="rep__btn" [disabled]="busy || missing.length > 0" (click)="sign.emit(false)">
+          <span class="material-symbols-outlined">draw</span> Sign Only
+        </button>
+        <button type="button" class="rep__btn rep__btn--ghost" *ngIf="canVoidDraft" [disabled]="busy" (click)="voidReport.emit()">
+          <span class="material-symbols-outlined">delete</span> Void Draft
+        </button>
+      </div>
+      <button type="button" class="rep__primary" [disabled]="busy || missing.length > 0" (click)="sign.emit(true)">
+        <span>Sign &amp; Send to Diagnosis</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- ================= SIGNED (read only) ================= -->
+  <ng-container *ngIf="viewing as v">
+    <div class="rep__setup">
+      <div>
+        <label class="rep__label">Imaging Modality</label>
+        <div class="rep__read">{{ v.examLabel }}</div>
+      </div>
+      <div class="rep__setup-wide">
+        <label class="rep__label">Protocol / Transducer Technique</label>
+        <div class="rep__read">{{ v.technique || '—' }}</div>
+      </div>
+    </div>
+
+    <div>
+      <label class="rep__label">Impression (Short Summary for the Doctor)</label>
+      <div class="rep__read rep__read--strong">{{ v.impression }}</div>
+    </div>
+
+    <div class="rep__impression">
+      <label class="rep__label rep__label--strong">Findings (Full Diagnostic Report)</label>
+      <div class="rep__textarea-wrap"><div class="rep__read-pre">{{ v.findings }}</div></div>
+    </div>
+
+    <div>
+      <label class="rep__label">Conclusion</label>
+      <span class="rep__concl-chip" [ngClass]="'rep__concl-chip--' + (v.conclusion || 'normal').toLowerCase()">{{ v.conclusion | titlecase }}</span>
+    </div>
+
+    <div class="rep__addendum" *ngFor="let a of v.addenda">
+      <span class="material-symbols-outlined">post_add</span>
+      <span><strong>Addendum</strong> · {{ a.addedBy.fullName }}, {{ dateTime(a.addedAt) }}<br />{{ a.text }}</span>
+    </div>
+
+    <div class="rep__sign">
+      <div class="rep__sign-left">
+        <span class="material-symbols-outlined">verified_user</span>
+        <div class="rep__sign-text">
+          <span class="rep__sign-name">Signed by: {{ v.signedBy?.fullName }}</span>
+          <span class="rep__sign-role">Radiologist · {{ v.signedBy?.staffCode }}</span>
+        </div>
+      </div>
+      <div class="rep__sign-right">
+        <span class="rep__sign-date">{{ dateTime(v.signedAt) }}</span>
+        <span class="rep__sign-ok">Signed report · never changed ✓</span>
+      </div>
+    </div>
+
+    <div class="rep__impression" *ngIf="v.actions.canAddAddendum">
+      <label class="rep__label">Add a Signed Addendum (Correction or Extra Finding)</label>
+      <div class="rep__textarea-wrap">
+        <textarea rows="2" placeholder="Type the addendum…" [(ngModel)]="addendumText"></textarea>
+      </div>
+      <div class="rep__actions">
+        <div class="rep__actions-left">
+          <button type="button" class="rep__btn rep__btn--ghost" *ngIf="v.actions.canVoid" [disabled]="busy" (click)="voidReport.emit()">
+            <span class="material-symbols-outlined">delete</span> Void Report
+          </button>
+        </div>
+        <button type="button" class="rep__primary" [disabled]="busy || addendumText.trim().length < 3" (click)="submitAddendum()">
+          <span>Sign Addendum</span>
+          <span class="material-symbols-outlined">post_add</span>
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="rep__none" *ngIf="!draft && !viewing">
+    <span class="material-symbols-outlined">description</span>
+    <p>No report for this visit.</p>
+  </div>
+</section>

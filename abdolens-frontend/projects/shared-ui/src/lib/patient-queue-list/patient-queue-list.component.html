@@ -1,0 +1,21 @@
+<div class="queue-list">
+  <div class="queue-list__header">
+    <h2>{{ title }}</h2>
+    <span class="queue-list__count">{{ patients.length }} patients</span>
+  </div>
+
+  <div class="queue-list__filters">
+    <button [class.active]="filter === 'all'" (click)="setFilter('all')">All</button>
+    <button [class.active]="filter === 'critical'" (click)="setFilter('critical')">Critical</button>
+    <button [class.active]="filter === 'urgent'" (click)="setFilter('urgent')">Urgent</button>
+  </div>
+
+  <div class="queue-list__items">
+    <shui-patient-queue-card
+      *ngFor="let p of filtered"
+      [patient]="p"
+      [active]="p.id === activePatientId"
+      (select)="patientSelect.emit($event)"
+    ></shui-patient-queue-card>
+  </div>
+</div>

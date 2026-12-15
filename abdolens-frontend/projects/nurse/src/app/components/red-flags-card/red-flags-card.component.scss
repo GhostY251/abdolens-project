@@ -1,0 +1,86 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.rf {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+
+    .material-symbols-outlined { color: t.$tertiary-container; font-size: 22px; }
+
+    h2 {
+      margin: 0;
+      font-family: t.$font-body;
+      font-size: t.$fs-headline-sm;
+      font-weight: 700;
+      color: t.$on-surface;
+    }
+  }
+
+  &__count {
+    font-family: t.$font-mono;
+    font-size: t.$fs-label-caps;
+    text-transform: uppercase;
+    color: t.$secondary;
+  }
+
+  &__hint {
+    margin: 4px 0 t.$space-md;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$secondary;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+    padding: 14px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover { background: t.$surface-container; }
+
+    input {
+      width: 20px;
+      height: 20px;
+      accent-color: t.$primary-container;
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-label {
+      font-family: t.$font-body;
+      font-size: t.$fs-label-md;
+      font-weight: 600;
+      color: t.$on-surface;
+    }
+
+    &-desc {
+      font-family: t.$font-body;
+      font-size: t.$fs-label-sm;
+      color: t.$secondary;
+    }
+  }
+}

@@ -1,0 +1,87 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.cc {
+  background: t.$surface-container-lowest; border-radius: t.$radius-xl; padding: t.$space-md;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; gap: t.$space-sm;
+
+  &__head { display: flex; align-items: center; justify-content: space-between; gap: t.$space-sm; flex-wrap: wrap; }
+
+  &__title {
+    display: flex; align-items: center; gap: 4px;
+    .material-symbols-outlined { color: t.$primary; font-size: 20px; }
+    h3 { margin: 0; font-family: t.$font-body; font-size: 16px; font-weight: 600; color: t.$on-surface; }
+  }
+
+  &__risk {
+    padding: 2px 8px; border-radius: t.$radius-default; background: t.$surface-container;
+    color: t.$secondary; font-family: t.$font-mono; font-size: 11px;
+  }
+
+  &__complaint {
+    background: t.$surface-container-low; padding: t.$space-sm; border-radius: t.$radius-lg;
+    p { margin: 0; font-family: t.$font-body; font-size: 14px; line-height: 1.4; color: t.$on-surface; }
+  }
+
+  &__eyebrow {
+    display: block; margin-bottom: 4px; font-family: t.$font-body; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; color: t.$secondary;
+  }
+
+  &__triggers { padding: t.$space-sm; background: rgba(t.$error-container, 0.2); border-radius: t.$radius-lg; }
+
+  &__triggers-title {
+    display: flex; align-items: center; gap: 4px; margin-bottom: 6px;
+    font-family: t.$font-body; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: t.$tertiary;
+    .material-symbols-outlined { font-size: 16px; }
+  }
+
+  &__triggers-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    @media (max-width: 768px) { grid-template-columns: 1fr; }
+  }
+
+  &__trigger {
+    padding: 6px; background: t.$surface-container-lowest; border-radius: t.$radius-default;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04); display: flex; flex-direction: column;
+  }
+
+  &__trigger-main {
+    font-family: t.$font-mono; font-size: 12px; font-weight: 700;
+    &--critical { color: t.$tertiary; }
+    &--warn { color: #92400e; }
+    &--normal { color: t.$on-surface; }
+  }
+
+  &__trigger-sub { font-family: t.$font-mono; font-size: 11px; color: t.$secondary; }
+
+  &__note {
+    margin: 8px 0 0; font-family: t.$font-body; font-size: 13px; font-style: italic; color: t.$on-surface;
+    strong { font-style: normal; }
+  }
+}
+/* No allergy: same box in green instead of red */
+.cc__triggers--clear {
+  background: rgba(16, 185, 129, 0.08);
+  .cc__triggers-title { color: #047857; }
+}
+.cc__cancel {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #515f74;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    .material-symbols-outlined { font-size: 15px; }
+    &:hover { background: rgba(0, 0, 0, 0.04); color: #ba1a1a; }
+  }
+}

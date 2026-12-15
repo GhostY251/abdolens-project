@@ -1,0 +1,31 @@
+<shui-card>
+  <div class="ps__header">
+    <div class="ps__title">
+      <span class="material-symbols-outlined">vital_signs</span>
+      <h2>Pain Severity Score (0 – 5)</h2>
+    </div>
+    <span class="ps__scale-label">NRS Numeric Scale</span>
+  </div>
+  <p class="ps__hint">Patient rating at time of triage intake</p>
+
+  <div class="ps__strip">
+    <button
+      type="button"
+      *ngFor="let n of scale"
+      class="ps__btn"
+      [class.ps__btn--active]="n === selected"
+      (click)="select(n)"
+    >
+      <span class="ps__btn-num">{{ n }}</span>
+      <span class="ps__btn-label">{{ labelFor(n) }}</span>
+    </button>
+  </div>
+
+  <div class="ps__banner" *ngIf="selected !== null && selected >= 4">
+    <span class="material-symbols-outlined">warning</span>
+    <span class="ps__banner-title">Score {{ selected }}/5: Severe Pain</span>
+    <span class="ps__banner-sep">·</span>
+    <span class="ps__banner-note">Raises the patient to Urgent</span>
+    <span class="ps__banner-priority">High Priority</span>
+  </div>
+</shui-card>

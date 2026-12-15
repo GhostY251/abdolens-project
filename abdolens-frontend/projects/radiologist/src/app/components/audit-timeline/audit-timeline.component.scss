@@ -1,0 +1,34 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.at {
+  background: t.$surface-container-lowest; border-radius: t.$radius-xl; padding: t.$space-md;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: t.$space-sm; }
+
+  &__title {
+    display: flex; align-items: center; gap: 6px;
+    .material-symbols-outlined { color: t.$primary; font-size: 20px; }
+    h3 { margin: 0; font-family: t.$font-body; font-size: 16px; font-weight: 600; color: t.$on-surface; }
+  }
+
+  &__hint { font-family: t.$font-mono; font-size: 11px; color: t.$secondary; }
+
+  &__list { display: flex; flex-direction: column; gap: t.$space-sm; }
+
+  &__row {
+    display: flex; align-items: flex-start; gap: 8px;
+    p { margin: 0; font-family: t.$font-body; font-size: 13px; line-height: 1.35; color: t.$on-surface; }
+  }
+
+  &__time {
+    width: 40px; flex-shrink: 0; padding-top: 2px; font-family: t.$font-mono; font-size: 11px; color: t.$secondary;
+    &--critical { color: t.$tertiary; font-weight: 700; }
+    &--active { color: t.$primary; font-weight: 700; }
+  }
+
+  &__text--medium { font-weight: 500; }
+  &__lead { color: t.$tertiary; font-weight: 600; }
+  &__tail { font-family: t.$font-mono; font-size: 11px; color: t.$primary; }
+}
+.at__empty { margin: 0; font-size: 13px; color: #515f74; }

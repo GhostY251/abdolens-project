@@ -1,0 +1,28 @@
+@use '../styles/tokens' as t;
+
+.allergy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: t.$radius-default;
+  background: t.$error-container;
+  color: t.$on-error-container;
+  font-family: t.$font-body;
+
+  .material-symbols-outlined { font-size: 14px; }
+
+  &__substance { font-size: t.$fs-label-caps; font-weight: 700; }
+
+  &__severity {
+    font-family: t.$font-mono;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: t.$radius-default;
+    background: t.$tertiary-container;
+    color: t.$on-tertiary;
+  }
+
+  &--compact .allergy-badge__substance { font-size: t.$fs-label-sm; }
+}

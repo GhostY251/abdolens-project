@@ -1,0 +1,5 @@
+<span class="status-badge" [ngClass]="'status-badge--' + level">
+  <span class="material-symbols-outlined" *ngIf="icon">{{ icon }}</span>
+  <span class="status-badge__dot" *ngIf="!icon"></span>
+  {{ displayLabel }}
+</span>

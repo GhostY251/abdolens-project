@@ -1,0 +1,102 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.bcs {
+  width: 100%;
+  background: t.$surface-container-lowest;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: t.$space-sm t.$space-lg;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: t.$space-sm;
+  }
+
+  &__crumb {
+    font-family: t.$font-body;
+    font-size: 12px;
+    color: t.$secondary;
+    cursor: pointer;
+    transition: color 0.15s;
+
+    &:hover { color: t.$primary; }
+  }
+
+  &__chevron {
+    font-size: 14px;
+    color: t.$outline-variant;
+  }
+
+  &__current {
+    font-family: t.$font-body;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: t.$primary;
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: t.$surface-container-low;
+  }
+
+  &__mrn {
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: rgba(t.$secondary, 0.7);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: t.$space-sm;
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: t.$radius-lg;
+    border: none;
+    background: t.$surface-container;
+    color: t.$primary;
+    font-family: t.$font-body;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    .material-symbols-outlined {
+      font-size: 16px;
+      transition: transform 0.15s;
+    }
+
+    &:hover {
+      background: t.$surface-container-high;
+      .material-symbols-outlined { transform: translateX(-2px); }
+    }
+  }
+
+  &__divider {
+    width: 1px;
+    height: 16px;
+    background: t.$surface-variant;
+  }
+
+  &__sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: t.$radius-default;
+    background: rgba(t.$secondary-container, 0.4);
+    color: t.$on-secondary-container;
+    font-family: t.$font-mono;
+    font-size: 11px;
+
+    .material-symbols-outlined { font-size: 14px; color: t.$primary; }
+  }
+}

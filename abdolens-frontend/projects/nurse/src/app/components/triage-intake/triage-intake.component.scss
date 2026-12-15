@@ -1,0 +1,430 @@
+@use '@shared-ui/styles/_tokens.scss' as t;
+
+.triage {
+  padding-top: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: t.$gutter-desktop;
+  padding-right: t.$gutter-desktop;
+  padding-bottom: t.$space-xl;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: t.$space-lg;
+    align-items: start;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__col-left,
+  &__col-right {
+    display: flex;
+    flex-direction: column;
+    gap: t.$space-lg;
+    min-width: 0;
+  }
+}
+
+
+
+.intake-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-sm;
+  background: t.$surface-container-lowest;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 14px t.$gutter-desktop;
+  margin-bottom: t.$space-lg;
+   position: relative;
+  z-index: 10;
+margin-top: 64px; // Exactly the topbar height
+  margin-bottom: t.$space-lg;
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .material-symbols-outlined {
+      color: t.$primary-container;
+      font-size: 20px;
+    }
+  }
+
+  &__main {
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 700;
+    color: t.$on-surface;
+  }
+
+  &__sep {
+    color: rgba(t.$secondary, 0.4);
+    font-family: t.$font-mono;
+  }
+
+  &__sub {
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 500;
+    color: t.$secondary;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: t.$radius-full;
+    background: t.$surface-container-high;
+    color: t.$primary-container;
+    font-family: t.$font-body;
+    font-size: t.$fs-label-caps;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: t.$primary-container;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__alloc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+
+    .material-symbols-outlined {
+      color: t.$secondary;
+      font-size: 18px;
+    }
+  }
+
+  &__alloc-label {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-sm;
+    color: t.$secondary;
+    font-weight: 500;
+  }
+
+ &__bay {
+    // default = assigned (green)
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: t.$radius-default;
+    background: t.$surface-container-lowest;
+    color: t.$primary-container;
+    font-family: t.$font-mono;
+    font-size: t.$fs-mono-value;
+    font-weight: 600;
+
+    &--empty {
+      color: t.$secondary;
+      background: t.$surface-container;
+    }
+  }
+
+  &__rn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    font-family: t.$font-body;
+    font-size: t.$fs-label-md;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__rn-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: t.$primary-container;
+    color: t.$on-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+  }
+}
+
+.bed-map {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 280px;
+  padding: 12px;
+  background: t.$surface-container-lowest;
+  border-radius: t.$radius-xl;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  &__title {
+    font-family: t.$font-body;
+    font-size: t.$fs-label-md;
+    font-weight: 600;
+    color: t.$on-surface;
+    margin-bottom: 10px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  &__bed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 6px;
+    border: none;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    color: t.$on-surface;
+    font-family: t.$font-mono;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: t.$surface-container;
+    }
+
+    &--occupied {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &--selected {
+      background: t.$primary-container;
+      color: t.$on-primary;
+    }
+  }
+
+  &__status {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.triage-toast {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 50;
+  max-width: 420px;
+  width: 100%;
+  background: t.$surface-container-lowest;
+  border-radius: t.$radius-xl;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow: hidden;
+
+  &__bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: t.$primary-container;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: t.$primary-container;
+    flex-shrink: 0;
+
+    .material-symbols-outlined { font-size: 22px; }
+  }
+
+  &__body { flex: 1; min-width: 0; padding-right: 24px; }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__title {
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 600;
+    color: t.$on-surface;
+  }
+
+  &__bay {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(t.$primary-container, 0.1);
+    color: t.$primary-container;
+    font-family: t.$font-mono;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin: 4px 0 0;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$secondary;
+    line-height: 1.4;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: t.$font-mono;
+    font-size: 11px;
+    color: t.$secondary;
+
+    .material-symbols-outlined { font-size: 14px; }
+  }
+
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: rgba(t.$secondary, 0.6);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+
+    &:hover { color: t.$on-surface; }
+    .material-symbols-outlined { font-size: 18px; }
+  }
+}
+/* Urgency colour on the toast badge */
+.triage-toast__bay--critical { background: rgba(186, 26, 26, 0.1); color: #ba1a1a; }
+.triage-toast__bay--urgent { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+
+/* Possible-match dialog (same tokens as the cards) */
+.triage-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 28, 46, 0.35);
+
+  &__box {
+    width: min(460px, calc(100% - 32px));
+    background: t.$surface-container-lowest;
+    border-radius: t.$radius-xl;
+    padding: 20px 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: t.$font-body;
+    font-size: t.$fs-headline-sm;
+    font-weight: 700;
+    color: t.$on-surface;
+    .material-symbols-outlined { color: t.$primary-container; }
+  }
+
+  &__text {
+    margin: 10px 0;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    color: t.$secondary;
+  }
+
+  &__kv {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    font-family: t.$font-body;
+    font-size: t.$fs-body-sm;
+    dt { color: t.$secondary; }
+    dd { margin: 0; font-weight: 600; color: t.$on-surface; }
+  }
+
+  &__mono { font-family: t.$font-mono; }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  &__btn {
+    height: 38px;
+    padding: 0 14px;
+    border: none;
+    border-radius: t.$radius-lg;
+    background: t.$surface-container-low;
+    color: t.$on-surface;
+    font-family: t.$font-body;
+    font-size: t.$fs-label-md;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--primary {
+      background: t.$primary-container;
+      color: t.$on-primary;
+    }
+    &:disabled { opacity: 0.6; cursor: wait; }
+  }
+}
+
+/* Below the topbar's account menu, so "Log out" stays clickable */
+.triage-toast { z-index: 40; }
